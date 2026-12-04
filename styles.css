@@ -134,8 +134,8 @@ body.quarto-light .navbar-nav li:has(a[href*="blog"]) {
   display: none;
 }
 
-/* Research page — paper entries (layout after a plain academic list:
-   title, muted co-author line, collapsible abstract) */
+/* Research page — paper entries, after the Peter Neis layout:
+   bold title, muted co-author line, abstract in a shaded justified box */
 .paper {
   margin: 0 0 1.5rem;
 }
@@ -144,13 +144,25 @@ body.quarto-light .navbar-nav li:has(a[href*="blog"]) {
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.4;
+  color: #333333;
   margin: 0;
 }
 
 .paper .paper-meta {
-  color: #6c757d;
+  color: #8a9099;
   font-size: 0.95rem;
+  font-style: italic;
   margin: 0.1rem 0 0;
+}
+
+.paper .paper-meta a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(138, 144, 153, 0.5);
+}
+
+.paper .paper-meta a:hover {
+  color: #5c1e4c;
 }
 
 .paper details {
@@ -165,9 +177,12 @@ body.quarto-light .navbar-nav li:has(a[href*="blog"]) {
 }
 
 .paper details p {
-  background-color: rgba(92, 30, 76, 0.05);
+  background-color: #eceef1;
+  color: #1f2328;
   border-left: 3px solid #5c1e4c;
   padding: 0.75rem 1rem;
   margin: 0.5rem 0 0;
   font-size: 0.95rem;
+  text-align: justify;
+  hyphens: auto;
 }

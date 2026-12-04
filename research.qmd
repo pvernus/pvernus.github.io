@@ -2,8 +2,6 @@
 title: "Research"
 ---
 
-## Working Papers
-
 ::: {.paper}
 <p class="paper-title">Rapid-Onset Natural Disasters and the Channels of Humanitarian Aid</p>
 
@@ -15,7 +13,7 @@ title: "Research"
 
 ::: {.paper}
 <p class="paper-title">Subnational Allocation of Geolocated Bilateral Adaptation Projects: A Global Analysis, 2010–2020</p>
-<p class="paper-meta">with Pierre Beaucoral</p>
+<p class="paper-meta">with <a href="https://pierrebeaucoral.github.io/" target="_blank" rel="noopener">Pierre Beaucoral</a></p>
 
 <details>
 <summary>Abstract</summary>
@@ -23,11 +21,9 @@ title: "Research"
 </details>
 :::
 
-## Work in Progress
-
 ::: {.paper}
 <p class="paper-title">Disasters, Discretion and Domestic Suppliers in World Bank Contracting</p>
-<p class="paper-meta">with Camille Laville</p>
+<p class="paper-meta">with <a href="https://lavillecamille.netlify.app/" target="_blank" rel="noopener">Camille Laville</a></p>
 
 <details>
 <summary>Abstract</summary>
