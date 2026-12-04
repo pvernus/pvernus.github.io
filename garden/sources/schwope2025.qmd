@@ -3,19 +3,31 @@ type: source
 title: "A Socio-Ecological Vision for AI"
 zotero-key: schwope2025
 tags: [ai-accelerationism, ai-capitalism, ai-directionism, ai-futurism, ai-stack, artificial-general-intelligence, co2-lock-in, collective-action, commons, decolonial, digital-silk-road, ecological-costs, interoperability, mission-oriented-governance, open-source, power-concentration, principle-of-proportionality, progress-trap, racing-standstill, reflexive-knowledge, resource-efficiency, socio-material-system, tech-cold-war, transformative-knowledge, transparency]
+related: [hao2026a, schmidt2026, schmidt2026a]
+authors: "Jonah Schwope and Lena Schröder"
+published: "2025-10-16"
+date-added: "2026-07-27"
+url: "https://www.greeneuropeanjournal.eu/a-socio-ecological-vision-for-ai/"
 publisher: "Green European Journal"
 year: 2025
 ---
 
 **Author:** Schwope & Schröder  
 **Publisher:** Green European Journal  
-**Date:** 2025
+**Date:** 2025  
+**URL:** <https://www.greeneuropeanjournal.eu/a-socio-ecological-vision-for-ai/>
 
 **Abstract:** We need a new narrative that foregrounds artificial intelligence as a public tool without pre-determined development and impact.
 
-## Related to
+## Tags
 
 <!-- none yet -->
+
+## Related to
+
+- [Hao (2026)](hao2026a.qmd) — Toppling the AI Empire
+- [Schmidt & Coelho (2026)](schmidt2026.qmd) — Blocked in Europe, deployed abroad: The facial recognition s
+- [Schmidt et al. (2026)](schmidt2026a.qmd) — Made in Spain: Surveillance tech banned in EU booms in India
 
 ## Cited in
 

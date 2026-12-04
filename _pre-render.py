@@ -10,9 +10,14 @@ Registered in _quarto.yml as:
   project:
     pre-render: _pre-render.py
 
-Source notes are created when first cited in a writing note; their "Cited in" section
-is updated on every subsequent render. "Related to" is populated from Zotero connexe
-(dc:relation) via the Better BibTeX JSON relations field.
+Source notes are generated for every garden key: each key cited in a writing note,
+plus each key promoted into garden/_garden.json during intake. They are rebuilt whole
+on every local render. "Related to" comes from Zotero Related Items (dc:relation, read
+from SQLite) and from the registry; "Tags" shows the vocabulary tags of garden/_tags.json.
+
+garden/links.json is built from committed files only (notes, source-note frontmatter,
+registry, vocabulary), so CI, which has neither Zotero nor library.json, produces the
+same graph as a local render.
 
 Tags come from the Zotero SQLite database rather than library.json, which carries no
 tag data (Zotero's CSL JSON export drops them). Reads are read-only and safe while
@@ -37,6 +42,14 @@ LIBRARY_JSON = Path("_bib/library.json")
 CITED_JSON = Path("garden/_cited.json")
 NOTES_DIR = Path("garden/notes")
 SOURCES_DIR = Path("garden/sources")
+# Garden membership beyond citations, kept by Claude during intake. Committed and
+# JSON (not YAML) because CI must read it and has no YAML parser.
+#   {"last-intake": "YYYY-MM-DD" | null,
+#    "items": [{"key": citekey, "added": "YYYY-MM-DD", "related": [citekey, ...]}]}
+REGISTRY_JSON = Path("garden/_garden.json")
+# Controlled garden tag vocabulary (Phase C). Only these tags drive the "## Tags"
+# section and tag edges. {"tags": [{"tag": "kebab-name", "definition": "..."}]}
+VOCAB_JSON = Path("garden/_tags.json")
 STALE_HOURS = 24
 
 ZOTERO_DIR = Path(os.environ.get("ZOTERO_DATA_DIR") or (Path.home() / "Zotero"))
@@ -223,6 +236,72 @@ def load_zotero_tags():
     return dict(tags)
 
 
+def load_zotero_meta():
+    """Return ({citekey: "YYYY-MM-DD" dateAdded}, {citekey: {related citekeys}}).
+
+    Read from the Zotero SQLite database, like tags: library.json carries neither
+    the date an item was added nor its Related Items (dc:relation). Relations are
+    returned symmetric, since the garden graph is undirected. Returns ({}, {})
+    when the database is missing, as in CI.
+    """
+    if not ZOTERO_SQLITE.exists():
+        return {}, {}
+    q_items = """
+        select i.itemID, i.key, substr(i.dateAdded, 1, 10), ck.value
+        from items i
+        join itemData idt on idt.itemID = i.itemID
+        join fields f on f.fieldID = idt.fieldID and f.fieldName = 'citationKey'
+        join itemDataValues ck on ck.valueID = idt.valueID
+        where i.itemID not in (select itemID from deletedItems)
+    """
+    q_rel = """
+        select r.itemID, r.object
+        from itemRelations r
+        join relationPredicates p on p.predicateID = r.predicateID
+        where p.predicate = 'dc:relation'
+    """
+    added, related = {}, defaultdict(set)
+    try:
+        con = sqlite3.connect(
+            "file:" + ZOTERO_SQLITE.as_posix() + "?mode=ro&immutable=1", uri=True
+        )
+        try:
+            id_to_ck, zkey_to_ck = {}, {}
+            for item_id, zkey, date_added, citekey in con.execute(q_items):
+                id_to_ck[item_id] = citekey
+                zkey_to_ck[zkey] = citekey
+                added[citekey] = date_added
+            for item_id, uri in con.execute(q_rel):
+                a = id_to_ck.get(item_id)
+                b = zkey_to_ck.get(uri.rstrip("/").split("/")[-1])
+                if a and b and a != b:
+                    related[a].add(b)
+                    related[b].add(a)
+        finally:
+            con.close()
+    except sqlite3.Error as exc:
+        print(f"garden: could not read Zotero dates/relations ({exc})")
+        return {}, {}
+    return added, dict(related)
+
+
+def load_registry():
+    """Return {citekey: {"added": str, "related": [citekey, ...]}} from _garden.json."""
+    if not REGISTRY_JSON.exists():
+        return {}
+    data = json.loads(REGISTRY_JSON.read_text(encoding="utf-8"))
+    return {e["key"]: {"added": e.get("added") or "", "related": e.get("related") or []}
+            for e in data.get("items", []) if e.get("key")}
+
+
+def load_vocabulary():
+    """Return the set of garden vocabulary tags (empty until Phase C)."""
+    if not VOCAB_JSON.exists():
+        return set()
+    data = json.loads(VOCAB_JSON.read_text(encoding="utf-8"))
+    return {t["tag"] for t in data.get("tags", []) if t.get("tag")}
+
+
 def propagate_tags(zotero_tags):
     """Merge tags from each writing note's cited references into its frontmatter.
 
@@ -269,7 +348,7 @@ def check_library():
     if not LIBRARY_JSON.exists():
         print(
             "garden: _bib/library.json not found — skipping source note generation.\n"
-            "        Export Zotero library as Better BibTeX JSON to _bib/library.json to enable."
+            "        Export Zotero library as Better CSL JSON to _bib/library.json to enable."
         )
         return False
     age = datetime.now() - datetime.fromtimestamp(LIBRARY_JSON.stat().st_mtime)
@@ -343,6 +422,66 @@ def fmt_year(item):
     return str(parts[0][0]) if parts and parts[0] else ""
 
 
+def fmt_published(item):
+    """Publication date as ISO text at the precision Zotero has: 2017, 2017-03, 2017-03-15."""
+    parts = item.get("issued", {}).get("date-parts", [[]])
+    if not parts or not parts[0]:
+        return ""
+    y, *rest = parts[0]
+    return "-".join([str(y)] + [f"{int(x):02d}" for x in rest[:2]])
+
+
+def fmt_author_list(item):
+    """Full names for the garden list: "A", "A and B", "A, B and C", "A et al."."""
+    people = item.get("author") or item.get("editor") or []
+    names = []
+    for p in people:
+        if p.get("literal"):
+            names.append(p["literal"])
+        elif p.get("family"):
+            names.append(" ".join(x for x in (p.get("given"), p["family"]) if x))
+    if not names:
+        return ""
+    if len(names) > 3:
+        return f"{names[0]} et al."
+    if len(names) == 1:
+        return names[0]
+    return ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def fmt_url(item):
+    if item.get("URL"):
+        return item["URL"]
+    if item.get("DOI"):
+        return f"https://doi.org/{item['DOI']}"
+    return ""
+
+
+def _yaml_str(s):
+    """Double-quoted YAML scalar; the generated frontmatter never holds a raw quote."""
+    return '"' + str(s).replace("\\", "/").replace('"', "'") + '"'
+
+
+def parse_frontmatter(text):
+    """Minimal reader for the frontmatter this script writes: `key: value` lines,
+    quoted strings and `[a, b]` lists. CI has no YAML parser, so links.json is built
+    from committed source notes with this instead."""
+    m = re.match(r'\A---\n(.*?)\n---\n', text, re.DOTALL)
+    if not m:
+        return {}
+    fm = {}
+    for line in m.group(1).splitlines():
+        key, sep, val = line.partition(":")
+        if not sep or line.startswith((" ", "\t")):
+            continue
+        val = val.strip()
+        if val.startswith("[") and val.endswith("]"):
+            fm[key.strip()] = [v.strip().strip("\"'") for v in val[1:-1].split(",") if v.strip()]
+        else:
+            fm[key.strip()] = val.strip("\"'")
+    return fm
+
+
 def fmt_tags(key, zotero_tags):
     """Tags for a source note, read from the Zotero database.
 
@@ -354,32 +493,6 @@ def fmt_tags(key, zotero_tags):
 
 def fmt_abstract(item):
     return (item.get("abstract") or "").strip()
-
-
-def get_related_keys(item, by_key, uri_to_key):
-    """Extract connexe (related) citekeys from the Better BibTeX JSON relations field.
-
-    Better BibTeX JSON stores Zotero relations as:
-      "relations": {"dc:relation": ["https://zotero.org/users/.../items/ITEMKEY", ...]}
-
-    If the relations field is absent or empty, returns [].
-    """
-    related = []
-    relations = item.get("relations", {})
-    if isinstance(relations, dict):
-        uris = relations.get("dc:relation", [])
-        if isinstance(uris, str):
-            uris = [uris]
-        for uri in uris:
-            key = uri_to_key.get(uri)
-            if not key:
-                # Fall back to last URI segment (Zotero item key)
-                key = uri_to_key.get(uri.rstrip("/").split("/")[-1])
-            if key and key in by_key:
-                related.append(key)
-    elif isinstance(relations, list):
-        related = [r for r in relations if isinstance(r, str) and r in by_key]
-    return related
 
 
 # ---------------------------------------------------------------------------
@@ -419,18 +532,21 @@ def emit_cited_json(citations, by_key):
 # Network graph data
 # ---------------------------------------------------------------------------
 
-def emit_links_json(citations, by_key):
+def emit_links_json(citations, registry, vocab):
     """Write garden/links.json for the force-directed network visualisation.
 
-    Nodes: writing notes (type=writing) + cited source notes (type=source).
-    Edges:
-      cites   — writing note -> source note it cites
-      shared  — writing note <-> writing note sharing tags or citekeys
-    Works without by_key (library absent): source nodes get citekey as title.
+    Built from committed files only (notes, source-note frontmatter, the registry,
+    the vocabulary), so CI produces the same graph as a local render.
+
+    Nodes: writing notes (type=writing) + garden sources (type=source): every cited
+    key plus every registry key that has a source note.
+    Edges (all undirected):
+      cites    writing note - source note it cites
+      shared   writing note - writing note sharing tags or citekeys
+      related  source - source linked in Zotero or in the registry
+      tag      source - source sharing at least one vocabulary tag
     """
-    nodes = []
-    edges = []
-    seen_sources = set()
+    nodes, edges = [], []
 
     writing_map = {}  # stem -> {tags: set, citekeys: set}
     for path in sorted(NOTES_DIR.glob("*.qmd")):
@@ -438,7 +554,6 @@ def emit_links_json(citations, by_key):
         m = re.search(r'^title:\s*["\']?(.+?)["\']?\s*$', text, re.MULTILINE)
         title = m.group(1).strip("\"'") if m else path.stem
         tags = _parse_fm_tags(text)
-        citekeys = set(CITEKEY_RE.findall(text))
         stem = path.stem
         nodes.append({
             "id": stem,
@@ -447,35 +562,54 @@ def emit_links_json(citations, by_key):
             "tags": tags,
             "path": f"garden/notes/{stem}.html",
         })
-        writing_map[stem] = {"tags": set(tags), "citekeys": citekeys}
+        writing_map[stem] = {"tags": set(tags), "citekeys": set(CITEKEY_RE.findall(text))}
 
-    # Source nodes + cites edges
+    # Source nodes, read from their notes' frontmatter.
+    sources = {}
+    for key in sorted(set(citations) | set(registry)):
+        f = SOURCES_DIR / f"{key}.qmd"
+        fm = parse_frontmatter(f.read_text(encoding="utf-8")) if f.exists() else {}
+        if not fm and key not in citations:
+            continue  # registry entry whose note was never generated
+        sources[key] = fm
+        nodes.append({
+            "id": key,
+            "type": "source",
+            "title": (fm.get("title") or key)[:70],
+            "tags": sorted(set(fm.get("tags") or []) & vocab),
+            "added": fm.get("date-added", ""),
+            "path": f"garden/sources/{key}.html",
+        })
+
     for key, citing_notes in citations.items():
-        if key not in seen_sources:
-            seen_sources.add(key)
-            item = by_key.get(key, {})
-            s_title = (item.get("title", key)[:70] if item else key)
-            nodes.append({
-                "id": key,
-                "type": "source",
-                "title": s_title,
-                "path": f"garden/sources/{key}.html",
-            })
         for path, _ in citing_notes:
             edges.append({"source": path.stem, "target": key, "type": "cites"})
 
-    # Writing <-> writing (shared tags or shared citekeys)
-    ids = list(writing_map.keys())
+    ids = list(writing_map)
     for i, id1 in enumerate(ids):
         for id2 in ids[i + 1:]:
             d1, d2 = writing_map[id1], writing_map[id2]
             if (d1["tags"] & d2["tags"]) or (d1["citekeys"] & d2["citekeys"]):
                 edges.append({"source": id1, "target": id2, "type": "shared"})
 
+    # Source - source. A pair linked both ways gets one "related" edge only.
+    keys = sorted(sources)
+    for i, k1 in enumerate(keys):
+        rel1 = set(sources[k1].get("related") or [])
+        tags1 = set(sources[k1].get("tags") or []) & vocab
+        for k2 in keys[i + 1:]:
+            rel2 = set(sources[k2].get("related") or [])
+            if k2 in rel1 or k1 in rel2:
+                edges.append({"source": k1, "target": k2, "type": "related"})
+            elif tags1 & set(sources[k2].get("tags") or []):
+                edges.append({"source": k1, "target": k2, "type": "tag"})
+
     out = NOTES_DIR.parent / "links.json"
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"nodes": nodes, "edges": edges}, f, ensure_ascii=False, indent=2)
-    print(f"garden: links.json -> {len(nodes)} nodes, {len(edges)} edges")
+    counts = Counter(e["type"] for e in edges)
+    print(f"garden: links.json -> {len(nodes)} nodes, {len(edges)} edges "
+          f"({', '.join(f'{n} {t}' for t, n in sorted(counts.items()))})")
 
 
 # ---------------------------------------------------------------------------
@@ -503,12 +637,22 @@ def cited_lines(citing_notes):
     return [f"- [{title}](../notes/{path.name})" for path, title in citing_notes]
 
 
-def build_source_note(key, item, related_keys, by_key, citing_notes, zotero_tags):
-    title = item.get("title", "Untitled").replace('"', "'")
-    tags_str = ", ".join(fmt_tags(key, zotero_tags))
-    related_block = "\n".join(related_lines(related_keys, by_key))
-    cited_block = "\n".join(cited_lines(citing_notes))
+def tag_lines(garden_tags):
+    if not garden_tags:
+        return ["<!-- none yet -->"]
+    return [" ".join(f"[{t}]{{.tag}}" for t in garden_tags)]
 
+
+def build_source_note(key, item, related_keys, by_key, citing_notes, zotero_tags,
+                      vocab, date_added):
+    """Render a source note. Regenerated whole on every local render, so it is
+    never hand-edited; CI has no library and leaves the committed notes as they are.
+
+    `author:` stays out of the frontmatter (the journal theme would print it twice);
+    the list under the graph reads `authors:` instead.
+    """
+    tags = fmt_tags(key, zotero_tags)
+    garden_tags = sorted(set(tags) & vocab)
     abstract = fmt_abstract(item)
 
     publisher = (item.get("publisher") or item.get("institution") or
@@ -516,17 +660,29 @@ def build_source_note(key, item, related_keys, by_key, citing_notes, zotero_tags
     year      = fmt_year(item)
     isbn      = item.get("ISBN", "")
     doi       = item.get("DOI", "")
+    url       = fmt_url(item)
+    published = fmt_published(item)
+    authors   = fmt_author_list(item)
+    author    = fmt_authors(item)
 
-    author = fmt_authors(item)
+    fm = [
+        "---",
+        "type: source",
+        f"title: {_yaml_str(item.get('title', 'Untitled'))}",
+        f"zotero-key: {key}",
+        f"tags: [{', '.join(tags)}]",
+        f"related: [{', '.join(related_keys)}]",
+    ]
+    if authors:    fm.append(f"authors: {_yaml_str(authors)}")
+    if published:  fm.append(f"published: {_yaml_str(published)}")
+    if date_added: fm.append(f"date-added: {_yaml_str(date_added)}")
+    if url:        fm.append(f"url: {_yaml_str(url)}")
+    if publisher:  fm.append(f"publisher: {_yaml_str(publisher)}")
+    if year:       fm.append(f"year: {year}")
+    if isbn:       fm.append(f"isbn: {_yaml_str(isbn)}")
+    if doi:        fm.append(f"doi: {_yaml_str(doi)}")
+    fm.append("---")
 
-    # YAML extra fields (machine-readable)
-    extra_yaml = ""
-    if publisher: extra_yaml += f'publisher: "{publisher.replace(chr(34), chr(39))}"\n'
-    if year:      extra_yaml += f"year: {year}\n"
-    if isbn:      extra_yaml += f'isbn: "{isbn}"\n'
-    if doi:       extra_yaml += f'doi: "{doi}"\n'
-
-    # Body display fields
     meta_fields = []
     if author and author != "Unknown":
         meta_fields.append(f"**Author:** {author}")
@@ -538,38 +694,20 @@ def build_source_note(key, item, related_keys, by_key, citing_notes, zotero_tags
         meta_fields.append(f"**ISBN:** {isbn}")
     if doi:
         meta_fields.append(f"**DOI:** [{doi}](https://doi.org/{doi})")
+    elif url:
+        meta_fields.append(f"**URL:** <{url}>")
 
     meta_block     = "  \n".join(meta_fields) + "\n\n" if meta_fields else ""
     abstract_block = f"**Abstract:** {abstract}\n\n" if abstract else ""
 
     return (
-        f'---\n'
-        f'type: source\n'
-        f'title: "{title}"\n'
-        f'zotero-key: {key}\n'
-        f'tags: [{tags_str}]\n'
-        f'{extra_yaml}'
-        f'---\n\n'
-        f'{meta_block}'
-        f'{abstract_block}'
-        f'## Related to\n\n'
-        f'{related_block}\n\n'
-        f'## Cited in\n\n'
-        f'{cited_block}\n'
+        "\n".join(fm) + "\n\n"
+        f"{meta_block}"
+        f"{abstract_block}"
+        f"## Tags\n\n" + "\n".join(tag_lines(garden_tags)) + "\n\n"
+        f"## Related to\n\n" + "\n".join(related_lines(related_keys, by_key)) + "\n\n"
+        f"## Cited in\n\n" + "\n".join(cited_lines(citing_notes)) + "\n"
     )
-
-
-def update_cited_in(content, citing_notes):
-    """Replace the content of the ## Cited in section, preserving everything after it."""
-    block = "\n".join(cited_lines(citing_notes))
-    # Match from "## Cited in\n\n" to the next heading or end of file
-    updated = re.sub(
-        r'(## Cited in\n\n).*?(\Z|(?=\n## ))',
-        lambda m: m.group(1) + block + "\n",
-        content,
-        flags=re.DOTALL,
-    )
-    return updated
 
 
 # ---------------------------------------------------------------------------
@@ -586,59 +724,61 @@ def main():
 
     SOURCES_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Step 2: Scan citations (no library needed).
+    # Step 2: Scan citations; read the registry and vocabulary (all committed).
     citations = scan_citations()
+    registry = load_registry()
+    vocab = load_vocabulary()
 
     # Step 3: Inherit tags from cited references (needs Zotero, not library.json).
-    # Runs before links.json so the shared-tag graph sees the new tags.
     zotero_tags = load_zotero_tags()
     propagate_tags(zotero_tags)
+    date_added, zotero_related = load_zotero_meta()
 
-    # Step 4: Load library if available.
+    # Step 4: Source notes for every garden key: cited, or promoted via the registry.
+    # Needs the library; in CI the committed notes are used as they are.
     has_library = check_library()
-    by_key, uri_to_key = load_library() if has_library else ({}, {})
+    by_key, _ = load_library() if has_library else ({}, {})
 
-    # Step 5: Emit links.json + the committed bibliography of cited works.
-    emit_links_json(citations, by_key)
-    emit_cited_json(citations, by_key)
+    if has_library:
+        garden_keys = set(citations) | set(registry)
+        # Registry links are symmetric, like Zotero's own Related Items.
+        reg_related = defaultdict(set)
+        for k, entry in registry.items():
+            for r in entry["related"]:
+                reg_related[k].add(r)
+                reg_related[r].add(k)
 
-    # Step 6: Source note generation (requires library).
-    if not has_library:
-        return
-
-    created = updated = skipped = 0
-
-    for key, citing_notes in citations.items():
-        if key not in by_key:
-            print(f"garden: @{key} not found in library.json — skipping")
-            skipped += 1
-            continue
-
-        item = by_key[key]
-        related_keys = get_related_keys(item, by_key, uri_to_key)
-        dest = SOURCES_DIR / f"{key}.qmd"
-
-        if not dest.exists():
-            dest.write_text(
-                build_source_note(key, item, related_keys, by_key, citing_notes,
-                                  zotero_tags),
-                encoding="utf-8",
+        created = updated = skipped = 0
+        for key in sorted(garden_keys):
+            if key not in by_key:
+                print(f"garden: @{key} not found in library.json — skipping")
+                skipped += 1
+                continue
+            related = sorted(
+                k for k in (zotero_related.get(key, set()) | reg_related[key])
+                if k in garden_keys and k in by_key and k != key
             )
-            print(f"garden: created  {dest.name}")
-            created += 1
-        else:
-            old = dest.read_text(encoding="utf-8")
-            new = update_cited_in(old, citing_notes)
-            tags = fmt_tags(key, zotero_tags)
-            if tags and _parse_fm_tags(new) != tags:
-                new = _set_fm_tags(new, tags)
-            if new != old:
-                dest.write_text(new, encoding="utf-8")
-                print(f"garden: updated  {dest.name}")
-                updated += 1
+            added = date_added.get(key) or registry.get(key, {}).get("added", "")
+            text = build_source_note(key, by_key[key], related, by_key,
+                                     citations.get(key, []), zotero_tags, vocab, added)
+            dest = SOURCES_DIR / f"{key}.qmd"
+            old = dest.read_text(encoding="utf-8") if dest.exists() else None
+            if text != old:
+                dest.write_text(text, encoding="utf-8")
+                print(f"garden: {'updated ' if old else 'created '} {dest.name}")
+                updated += bool(old)
+                created += not old
+        if created or updated or skipped:
+            print(f"garden: {created} created, {updated} updated, {skipped} skipped.")
 
-    if created or updated or skipped:
-        print(f"garden: {created} created, {updated} updated, {skipped} skipped.")
+        orphans = sorted(p.stem for p in SOURCES_DIR.glob("*.qmd") if p.stem not in garden_keys)
+        if orphans:
+            print(f"garden: ⚠  {len(orphans)} source note(s) neither cited nor in "
+                  f"_garden.json, left out of the graph: {', '.join(orphans)}")
+
+    # Step 5: links.json from committed files + the bibliography of cited works.
+    emit_links_json(citations, registry, vocab)
+    emit_cited_json(citations, by_key)
 
 
 if __name__ == "__main__":

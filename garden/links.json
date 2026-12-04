@@ -30,118 +30,156 @@
       "path": "garden/notes/2026-07-28.html"
     },
     {
-      "id": "latour2017",
+      "id": "ang2026a",
       "type": "source",
-      "title": "Où Atterrir ? Comment S'orienter en Politique",
-      "path": "garden/sources/latour2017.html"
+      "title": "AIM (Adaptive, Inclusive, Moral) Political Economy: Introduction and A",
+      "tags": [],
+      "added": "2026-04-01",
+      "path": "garden/sources/ang2026a.html"
+    },
+    {
+      "id": "aresu2026",
+      "type": "source",
+      "title": "Le défi existentiel de Kimi",
+      "tags": [],
+      "added": "2026-07-28",
+      "path": "garden/sources/aresu2026.html"
+    },
+    {
+      "id": "broca2026",
+      "type": "source",
+      "title": "Les noces de l'IA et de l'État",
+      "tags": [],
+      "added": "2026-07-29",
+      "path": "garden/sources/broca2026.html"
     },
     {
       "id": "charbonnier2020a",
       "type": "source",
       "title": "Abondance et liberté : Une histoire environnementale des idées politiq",
+      "tags": [],
+      "added": "2020-04-12",
       "path": "garden/sources/charbonnier2020a.html"
-    },
-    {
-      "id": "gumbs2024",
-      "type": "source",
-      "title": "Non-noyées : Leçons féministes Noires apprises auprès des mammifères m",
-      "path": "garden/sources/gumbs2024.html"
-    },
-    {
-      "id": "rovere2017",
-      "type": "source",
-      "title": "Le clan Spinoza: Amsterdam, 1677 l'invention de la liberté",
-      "path": "garden/sources/rovere2017.html"
-    },
-    {
-      "id": "ang2026a",
-      "type": "source",
-      "title": "From Polycrisis to Polytunity",
-      "path": "garden/sources/ang2026a.html"
-    },
-    {
-      "id": "rissier2026a",
-      "type": "source",
-      "title": "Contre l’écologie de guerre",
-      "path": "garden/sources/rissier2026a.html"
-    },
-    {
-      "id": "obrien2022",
-      "type": "source",
-      "title": "Everything for everyone: an oral history of the New York commune, 2052",
-      "path": "garden/sources/obrien2022.html"
-    },
-    {
-      "id": "taiwo2022e",
-      "type": "source",
-      "title": "Reconsidering reparations: worldmaking in the case of climate crisis",
-      "path": "garden/sources/taiwo2022e.html"
-    },
-    {
-      "id": "robinson2020",
-      "type": "source",
-      "title": "The ministry for the future",
-      "path": "garden/sources/robinson2020.html"
-    },
-    {
-      "id": "markley2024",
-      "type": "source",
-      "title": "Le déluge: roman",
-      "path": "garden/sources/markley2024.html"
     },
     {
       "id": "charbonnier2022a",
       "type": "source",
       "title": "La naissance de l’écologie de guerre",
+      "tags": [],
+      "added": "2022-03-28",
       "path": "garden/sources/charbonnier2022a.html"
     },
     {
       "id": "charbonnier2026a",
       "type": "source",
       "title": "L'écologie de guerre totale",
+      "tags": [],
+      "added": "2026-03-26",
       "path": "garden/sources/charbonnier2026a.html"
-    },
-    {
-      "id": "aresu2026",
-      "type": "source",
-      "title": "Le défi existentiel de Kimi",
-      "path": "garden/sources/aresu2026.html"
     },
     {
       "id": "farrow2026",
       "type": "source",
       "title": "Sam Altman May Control Our Future—Can He Be Trusted?",
+      "tags": [],
+      "added": "2026-04-17",
       "path": "garden/sources/farrow2026.html"
+    },
+    {
+      "id": "gumbs2024",
+      "type": "source",
+      "title": "Non-noyées : Leçons féministes Noires apprises auprès des mammifères m",
+      "tags": [],
+      "added": "2026-05-06",
+      "path": "garden/sources/gumbs2024.html"
     },
     {
       "id": "hao2026a",
       "type": "source",
       "title": "Toppling the AI Empire",
+      "tags": [],
+      "added": "2026-07-27",
       "path": "garden/sources/hao2026a.html"
     },
     {
-      "id": "broca2026",
+      "id": "latour2017",
       "type": "source",
-      "title": "Les noces de l'IA et de l'État",
-      "path": "garden/sources/broca2026.html"
+      "title": "Où Atterrir ? Comment S'orienter en Politique",
+      "tags": [],
+      "added": "2026-05-06",
+      "path": "garden/sources/latour2017.html"
     },
     {
-      "id": "schmidt2026a",
+      "id": "markley2024",
       "type": "source",
-      "title": "Blocked in Europe, deployed abroad: The facial recognition system moni",
-      "path": "garden/sources/schmidt2026a.html"
+      "title": "Le déluge: roman",
+      "tags": [],
+      "added": "2026-05-06",
+      "path": "garden/sources/markley2024.html"
+    },
+    {
+      "id": "obrien2022",
+      "type": "source",
+      "title": "Everything for everyone: an oral history of the New York commune, 2052",
+      "tags": [],
+      "added": "2026-05-06",
+      "path": "garden/sources/obrien2022.html"
+    },
+    {
+      "id": "rissier2026a",
+      "type": "source",
+      "title": "Contre l'écologie de guerre",
+      "tags": [],
+      "added": "2026-04-27",
+      "path": "garden/sources/rissier2026a.html"
+    },
+    {
+      "id": "robinson2020",
+      "type": "source",
+      "title": "The ministry for the future",
+      "tags": [],
+      "added": "2026-05-06",
+      "path": "garden/sources/robinson2020.html"
+    },
+    {
+      "id": "rovere2017",
+      "type": "source",
+      "title": "Le clan Spinoza: Amsterdam, 1677 l'invention de la liberté",
+      "tags": [],
+      "added": "2026-05-06",
+      "path": "garden/sources/rovere2017.html"
     },
     {
       "id": "schmidt2026",
       "type": "source",
-      "title": "Made in Spain: Surveillance tech banned in EU booms in India",
+      "title": "Blocked in Europe, deployed abroad: The facial recognition system moni",
+      "tags": [],
+      "added": "2026-07-29",
       "path": "garden/sources/schmidt2026.html"
+    },
+    {
+      "id": "schmidt2026a",
+      "type": "source",
+      "title": "Made in Spain: Surveillance tech banned in EU booms in India",
+      "tags": [],
+      "added": "2026-07-29",
+      "path": "garden/sources/schmidt2026a.html"
     },
     {
       "id": "schwope2025",
       "type": "source",
       "title": "A Socio-Ecological Vision for AI",
+      "tags": [],
+      "added": "2026-07-27",
       "path": "garden/sources/schwope2025.html"
+    },
+    {
+      "id": "taiwo2022e",
+      "type": "source",
+      "title": "Against Decolonisation: Taking African Agency Seriously.",
+      "tags": [],
+      "added": "2022-06-11",
+      "path": "garden/sources/taiwo2022e.html"
     }
   ],
   "edges": [
@@ -249,6 +287,36 @@
       "source": "2026-04-17",
       "target": "2026-07-28",
       "type": "shared"
+    },
+    {
+      "source": "aresu2026",
+      "target": "farrow2026",
+      "type": "related"
+    },
+    {
+      "source": "broca2026",
+      "target": "hao2026a",
+      "type": "related"
+    },
+    {
+      "source": "hao2026a",
+      "target": "schwope2025",
+      "type": "related"
+    },
+    {
+      "source": "schmidt2026",
+      "target": "schmidt2026a",
+      "type": "related"
+    },
+    {
+      "source": "schmidt2026",
+      "target": "schwope2025",
+      "type": "related"
+    },
+    {
+      "source": "schmidt2026a",
+      "target": "schwope2025",
+      "type": "related"
     }
   ]
 }

@@ -3,15 +3,25 @@ type: source
 title: "La naissance de l’écologie de guerre"
 zotero-key: charbonnier2022a
 tags: []
+related: []
+authors: "Pierre Charbonnier"
+published: "2022-03-18"
+date-added: "2022-03-28"
+url: "https://legrandcontinent.eu/fr/2022/03/18/la-naissance-de-lecologie-de-guerre/"
 publisher: "Le Grand Continent"
 year: 2022
 ---
 
 **Author:** Charbonnier  
 **Publisher:** Le Grand Continent  
-**Date:** 2022
+**Date:** 2022  
+**URL:** <https://legrandcontinent.eu/fr/2022/03/18/la-naissance-de-lecologie-de-guerre/>
 
 **Abstract:** L'invasion de l'Ukraine a ouvert une nouvelle matrice stratégique et politique pour les années Vingt. Pour que les politiques climatiques rencontrent l'histoire, l'écologie de guerre doit devenir une politique sociale.
+
+## Tags
+
+<!-- none yet -->
 
 ## Related to
 

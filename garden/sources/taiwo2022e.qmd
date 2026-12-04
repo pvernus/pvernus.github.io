@@ -1,19 +1,27 @@
 ---
 type: source
-title: "Reconsidering reparations: worldmaking in the case of climate crisis"
+title: "Against Decolonisation: Taking African Agency Seriously."
 zotero-key: taiwo2022e
-tags: [environmental-justice, philosophy, reparations-for-historical-injustices]
-publisher: "Oxford University Press"
+tags: []
+related: []
+authors: "Olúfẹ́mi O. Táíwò"
+published: "2022-06"
+date-added: "2022-06-11"
+publisher: "HURST"
 year: 2022
-isbn: "978-0-19-750890-9"
+isbn: "978-1-78738-692-1"
 ---
 
 **Author:** Táíwò  
-**Publisher:** Oxford University Press  
+**Publisher:** HURST  
 **Date:** 2022  
-**ISBN:** 978-0-19-750890-9
+**ISBN:** 978-1-78738-692-1
 
-**Abstract:** "Christopher Columbus' voyage changed the world forever because the era of racial slavery and colonialism that it started built the world in the first place. The irreversible environmental damage of history's first planet-sized political and economic system is responsible for our present climate crisis. Reparations calls for us to make the world over again: this time, justly. The project of reparations and racial justice in the 21st century must take climate justice head on. The book develops arguments about the role of racial capitalism in global politics, addresses other views of reparations, and summarizes perspectives on environmental racism"--
+**Abstract:** Decolonisation has lost its way. Originally a struggle to escape the West’s direct political and economic control, it has become a catch-all idea, often for performing ‘morality’ or ‘authenticity’; it suffocates African thought and denies African agency.  Olúfẹ́mi Táíwò fiercely rejects the indiscriminate application of ‘decolonisation’ to everything from literature, language and philosophy to sociology, psychology and medicine. He argues that the decolonisation industry, obsessed with cataloguing wrongs, is seriously harming scholarship on and in Africa. He finds ‘decolonisation’ of culture intellectually unsound and wholly unrealistic, conflating modernity with coloniality, and groundlessly advocating an open-ended undoing of global society’s foundations. Worst of all, today’s movement attacks its own cause: ‘decolonisers’ themselves are disregarding, infantilising and imposing values on contemporary African thinkers.  This powerful, much-needed intervention questions whether today’s ‘decolonisation’ truly serves African empowerment. Táíwò’s is a bold challenge to respect African intellectuals as innovative adaptors, appropriators and synthesisers of ideas they have always seen as universally relevant.
+
+## Tags
+
+<!-- none yet -->
 
 ## Related to
 

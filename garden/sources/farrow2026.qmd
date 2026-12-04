@@ -3,19 +3,29 @@ type: source
 title: "Sam Altman May Control Our Future—Can He Be Trusted?"
 zotero-key: farrow2026
 tags: []
+related: [aresu2026]
+authors: "Ronan Farrow and Andrew Marantz"
+published: "2026-04-06"
+date-added: "2026-04-17"
+url: "https://www.newyorker.com/magazine/2026/04/13/sam-altman-may-control-our-future-can-he-be-trusted"
 publisher: "The New Yorker"
 year: 2026
 ---
 
 **Author:** Farrow & Marantz  
 **Publisher:** The New Yorker  
-**Date:** 2026
+**Date:** 2026  
+**URL:** <https://www.newyorker.com/magazine/2026/04/13/sam-altman-may-control-our-future-can-he-be-trusted>
 
 **Abstract:** New interviews and closely guarded documents shed light on the persistent doubts about the head of OpenAI.
 
-## Related to
+## Tags
 
 <!-- none yet -->
+
+## Related to
+
+- [Aresu (2026)](aresu2026.qmd) — Le défi existentiel de Kimi
 
 ## Cited in
 

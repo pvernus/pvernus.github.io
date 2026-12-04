@@ -89,11 +89,20 @@ graphData = fetch("garden/links.json")
     .force("y", d3.forceY(H / 2).strength(0.07))
     .force("collision", d3.forceCollide(d => r(d) + 4));
 
+  const EDGE_STYLE = {
+    cites:   {color: "#888",    width: 1.5, dash: null,  label: "Cites"},
+    shared:  {color: "#b7d9b7", width: 1,   dash: "4,3", label: "Shared tag or source (notes)"},
+    related: {color: "#2d6a4f", width: 1.5, dash: null,  label: "Related"},
+    tag:     {color: "#c9a9bf", width: 1,   dash: "2,3", label: "Shared tag (sources)"},
+  };
+
   const link = svg.append("g")
     .selectAll("line").data(links).join("line")
-    .attr("stroke", d => d.type === "cites" ? "#888" : "#b7d9b7")
-    .attr("stroke-width", d => d.type === "cites" ? 1.5 : 1)
-    .attr("stroke-dasharray", d => d.type === "shared" ? "4,3" : null)
+    // cites: note-source · shared: note-note · related: Zotero Related Items or
+    // registry links · tag: sources sharing a garden vocabulary tag. All undirected.
+    .attr("stroke", d => EDGE_STYLE[d.type]?.color ?? "#b7d9b7")
+    .attr("stroke-width", d => EDGE_STYLE[d.type]?.width ?? 1)
+    .attr("stroke-dasharray", d => EDGE_STYLE[d.type]?.dash ?? null)
     .attr("opacity", 0.7);
 
   // Floating tooltip
@@ -143,11 +152,20 @@ graphData = fetch("garden/links.json")
     nodeG.attr("transform", d => `translate(${d.x},${d.y})`);
   });
 
-  // Legend
-  const legend = svg.append("g").attr("transform", `translate(16,${H - 56})`);
+  // Legend: node types, then only the edge types present in the data.
+  const present = new Set(links.map(l => l.type));
+  const edgeRows = Object.entries(EDGE_STYLE).filter(([t]) => present.has(t));
+  const legend = svg.append("g")
+    .attr("transform", `translate(16,${H - 16 - (1 + edgeRows.length) * 18})`);
   [{color:"#90ee90", label:"Writing note"}, {color:"#2d6a4f", label:"Source note"}].forEach(({color, label}, i) => {
-    legend.append("circle").attr("cx", 7).attr("cy", i * 20).attr("r", 6).attr("fill", color);
-    legend.append("text").attr("x", 18).attr("y", i * 20 + 4).attr("font-size", 10).attr("fill", "#555").text(label);
+    legend.append("circle").attr("cx", 7).attr("cy", i * 18).attr("r", 6).attr("fill", color);
+    legend.append("text").attr("x", 18).attr("y", i * 18 + 4).attr("font-size", 10).attr("fill", "#555").text(label);
+  });
+  edgeRows.forEach(([, st], j) => {
+    const y = (2 + j) * 18;
+    legend.append("line").attr("x1", 0).attr("x2", 14).attr("y1", y).attr("y2", y)
+      .attr("stroke", st.color).attr("stroke-width", st.width).attr("stroke-dasharray", st.dash);
+    legend.append("text").attr("x", 18).attr("y", y + 4).attr("font-size", 10).attr("fill", "#555").text(st.label);
   });
 
   invalidation.then(() => tip.remove());

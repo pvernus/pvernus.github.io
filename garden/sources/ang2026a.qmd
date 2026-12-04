@@ -1,17 +1,28 @@
 ---
 type: source
-title: "From Polycrisis to Polytunity"
+title: "AIM (Adaptive, Inclusive, Moral) Political Economy: Introduction and Applications"
 zotero-key: ang2026a
-tags: []
-publisher: "Polytunity"
+tags: [adaptive-political-economy, aim-adaptive-inclusive-moral, chinas-gilded-age, coevolutionary-development, how-china-escaped-the-poverty-trap, industrial-colonial, meta-institutions, paradigm, polytunity]
+related: []
+authors: "Yuen Yuen Ang"
+published: "2026-02-02"
+date-added: "2026-04-01"
+url: "https://doi.org/10.1080/13600818.2026.2622283"
+publisher: "Routledge"
 year: 2026
+doi: "10.1080/13600818.2026.2622283"
 ---
 
 **Author:** Ang  
-**Publisher:** Polytunity  
-**Date:** 2026
+**Publisher:** Routledge  
+**Date:** 2026  
+**DOI:** [10.1080/13600818.2026.2622283](https://doi.org/10.1080/13600818.2026.2622283)
 
-**Abstract:** Keynote at the Development Studies Association (Part 1)
+**Abstract:** The polycrisis marks a moment of global disruption, but it also opens a rare opportunity for intellectual transformation – what Yuen Yuen Ang calls polytunity. This essay introduces AIM (Adaptive, Inclusive, Moral) Political Economy as a paradigm designed for a disrupted, multipolar world. AIM replaces the industrial-colonial worldview that has long shaped political economy, challenging its mechanical assumptions, Eurocentric benchmarks, and claims of neutrality. AIM did not emerge recently; its core ideas and applications were already present in Ang’s earlier books, How China Escaped the Poverty Trap (2016) and China’s Gilded Age (2020), but misclassified due to structural erasure that confine non-Western scholarship to the realm of “exceptional cases.” Drawing on How China Escaped the Poverty Trap, Ang demonstrates AIM in action: development as a coevolutionary process in complex economic systems, and meta-institutions as higher-order designs that enable state-market coevolution. The essay concludes by situating AIM as a generative research paradigm – one whose roots lie in past work and whose canopy extends across ongoing projects in comparative corruption, fiscal capacity, and policy communication. AIM not only offers a compass for the current age of disruption, it extends an invitation to collectively build a more adaptive, pluralistic, and reflexive political economy.
+
+## Tags
+
+<!-- none yet -->
 
 ## Related to
 

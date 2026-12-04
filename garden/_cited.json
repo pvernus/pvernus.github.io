@@ -1,13 +1,13 @@
 [
   {
     "id": "ang2026a",
-    "abstract": "Keynote at the Development Studies Association (Part 1)",
+    "abstract": "The polycrisis marks a moment of global disruption, but it also opens a rare opportunity for intellectual transformation – what Yuen Yuen Ang calls polytunity. This essay introduces AIM (Adaptive, Inclusive, Moral) Political Economy as a paradigm designed for a disrupted, multipolar world. AIM replaces the industrial-colonial worldview that has long shaped political economy, challenging its mechanical assumptions, Eurocentric benchmarks, and claims of neutrality. AIM did not emerge recently; its core ideas and applications were already present in Ang’s earlier books, How China Escaped the Poverty Trap (2016) and China’s Gilded Age (2020), but misclassified due to structural erasure that confine non-Western scholarship to the realm of “exceptional cases.” Drawing on How China Escaped the Poverty Trap, Ang demonstrates AIM in action: development as a coevolutionary process in complex economic systems, and meta-institutions as higher-order designs that enable state-market coevolution. The essay concludes by situating AIM as a generative research paradigm – one whose roots lie in past work and whose canopy extends across ongoing projects in comparative corruption, fiscal capacity, and policy communication. AIM not only offers a compass for the current age of disruption, it extends an invitation to collectively build a more adaptive, pluralistic, and reflexive political economy.",
     "accessed": {
       "date-parts": [
         [
           "2026",
-          5,
-          6
+          4,
+          1
         ]
       ]
     },
@@ -18,20 +18,27 @@
       }
     ],
     "citation-key": "ang2026a",
-    "container-title": "Polytunity",
-    "genre": "Substack newsletter",
+    "container-title": "Oxford Development Studies",
+    "DOI": "10.1080/13600818.2026.2622283",
+    "ISSN": "1360-0818",
+    "issue": "0",
     "issued": {
       "date-parts": [
         [
           "2026",
-          3,
-          28
+          2,
+          2
         ]
       ]
     },
-    "title": "From Polycrisis to Polytunity",
-    "type": "post-weblog",
-    "URL": "https://polytunity.substack.com/p/from-polycrisis-to-polytunity"
+    "page": "1–9",
+    "publisher": "Routledge",
+    "source": "Taylor and Francis+NEJM",
+    "title": "AIM (Adaptive, Inclusive, Moral) Political Economy: Introduction and Applications",
+    "title-short": "AIM (Adaptive, Inclusive, Moral) Political Economy",
+    "type": "article-journal",
+    "URL": "https://doi.org/10.1080/13600818.2026.2622283",
+    "volume": "0"
   },
   {
     "id": "aresu2026",
@@ -141,7 +148,6 @@
     ],
     "citation-key": "charbonnier2022a",
     "container-title": "Le Grand Continent",
-    "container-title-short": "Gd. Cont.",
     "issued": {
       "date-parts": [
         [
@@ -397,27 +403,27 @@
   },
   {
     "id": "rissier2026a",
-    "abstract": "Au tournant des années 2020, l’écologie se retrouve au cœur des tensions internationales. Alors que la Chine se dit engagée dans la voie de la civilisation écologique, Trump et Poutine semblent incarner la résistance d’une coalition fossile déterminée à ne rien lâcher.\n\nDans ce contexte a émergé l’écologie de guerre, qui défend que le retour des guerres entre grandes puissances représenterait une opportunité pour la transition écologique. En prônant la convergence entre intérêts écologiques et intérêts sécuritaires, ce nouveau paradigme sortirait l’Europe de l’impasse géopolitique et le mouvement climat de l’impuissance politique.\n\nVincent Rissier mène la critique de cette écologie de guerre théorisée par le philosophe Pierre Charbonnier et défendue par des acteurs divers, de Raphaël Glucksmann aux Verts de Marine Tondelier en passant par la Commission européenne. Dans la perspective d’une écologie anticapitaliste et en s’appuyant sur les travaux récents de l’environnementalisme critique et du marxisme écologique, l’auteur appelle le mouvement écologiste à renouer avec ses traditions anti-impérialistes pour participer à la construction d’un vaste mouvement anti-guerre en France.\n\nVincent Rissier est militant écologiste.\n\nAvec une préface de Paul Guillibert, philosophe.",
     "author": [
       {
         "family": "Rissier",
         "given": "Vincent"
       }
     ],
+    "call-number": "JA",
     "citation-key": "rissier2026a",
     "ISBN": "978-2-84303-355-1",
     "issued": {
       "date-parts": [
         [
-          "2026",
-          2,
-          20
+          "2026"
         ]
       ]
     },
-    "number-of-pages": "168",
-    "publisher": "La Dispute",
-    "title": "Contre l’écologie de guerre",
+    "number-of-pages": "120",
+    "publisher": "Dispute",
+    "publisher-place": "Paris",
+    "source": "Library of Congress ISBN",
+    "title": "Contre l'écologie de guerre",
     "type": "book"
   },
   {
@@ -475,6 +481,45 @@
   },
   {
     "id": "schmidt2026",
+    "abstract": "As Europe tries to restrict AI technologies at home, systems developed on the continent are being rolled out overseas. Investigate Europe tracks how Europe-made biometric software has embedded itself into Brazil’s education sector – with potential consequences far beyond the classroom.",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          7,
+          29
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Schmidt",
+        "given": "Nico"
+      },
+      {
+        "family": "Coelho",
+        "given": "Leonardo"
+      }
+    ],
+    "citation-key": "schmidt2026",
+    "container-title": "Investigate Europe",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          3,
+          13
+        ]
+      ]
+    },
+    "language": "en",
+    "title": "Blocked in Europe, deployed abroad: The facial recognition system monitoring Brazil’s schoolchildren",
+    "title-short": "Blocked in Europe, deployed abroad",
+    "type": "post-weblog",
+    "URL": "https://www.investigate-europe.eu/posts/facial-recognition-software-ai-europe-brazil-school-children"
+  },
+  {
+    "id": "schmidt2026a",
     "abstract": "From Delhi to Jaipur, India is rolling out facial recognition technology to monitor millions of its citizens. Investigate Europe has found that behind much of the software is Spanish company Herta Security – but critics argue the government promise of public safety is not the main aim.",
     "accessed": {
       "date-parts": [
@@ -499,7 +544,7 @@
         "given": "Ignacio"
       }
     ],
-    "citation-key": "schmidt2026",
+    "citation-key": "schmidt2026a",
     "container-title": "Investigate Europe",
     "issued": {
       "date-parts": [
@@ -515,45 +560,6 @@
     "title-short": "Made in Spain",
     "type": "post-weblog",
     "URL": "https://www.investigate-europe.eu/posts/made-in-spain-surveillance-tech-banned-in-eu-booms-in-india?pk_kwd=AI%20Surveillance_India"
-  },
-  {
-    "id": "schmidt2026a",
-    "abstract": "As Europe tries to restrict AI technologies at home, systems developed on the continent are being rolled out overseas. Investigate Europe tracks how Europe-made biometric software has embedded itself into Brazil’s education sector – with potential consequences far beyond the classroom.",
-    "accessed": {
-      "date-parts": [
-        [
-          "2026",
-          7,
-          29
-        ]
-      ]
-    },
-    "author": [
-      {
-        "family": "Schmidt",
-        "given": "Nico"
-      },
-      {
-        "family": "Coelho",
-        "given": "Leonardo"
-      }
-    ],
-    "citation-key": "schmidt2026a",
-    "container-title": "Investigate Europe",
-    "issued": {
-      "date-parts": [
-        [
-          "2026",
-          3,
-          13
-        ]
-      ]
-    },
-    "language": "en",
-    "title": "Blocked in Europe, deployed abroad: The facial recognition system monitoring Brazil’s schoolchildren",
-    "title-short": "Blocked in Europe, deployed abroad",
-    "type": "post-weblog",
-    "URL": "https://www.investigate-europe.eu/posts/facial-recognition-software-ai-europe-brazil-school-children"
   },
   {
     "id": "schwope2025",
@@ -595,30 +601,30 @@
   },
   {
     "id": "taiwo2022e",
-    "abstract": "\"Christopher Columbus' voyage changed the world forever because the era of racial slavery and colonialism that it started built the world in the first place. The irreversible environmental damage of history's first planet-sized political and economic system is responsible for our present climate crisis. Reparations calls for us to make the world over again: this time, justly. The project of reparations and racial justice in the 21st century must take climate justice head on. The book develops arguments about the role of racial capitalism in global politics, addresses other views of reparations, and summarizes perspectives on environmental racism\"--",
+    "abstract": "Decolonisation has lost its way. Originally a struggle to escape the West’s direct political and economic control, it has become a catch-all idea, often for performing ‘morality’ or ‘authenticity’; it suffocates African thought and denies African agency.  Olúfẹ́mi Táíwò fiercely rejects the indiscriminate application of ‘decolonisation’ to everything from literature, language and philosophy to sociology, psychology and medicine. He argues that the decolonisation industry, obsessed with cataloguing wrongs, is seriously harming scholarship on and in Africa. He finds ‘decolonisation’ of culture intellectually unsound and wholly unrealistic, conflating modernity with coloniality, and groundlessly advocating an open-ended undoing of global society’s foundations. Worst of all, today’s movement attacks its own cause: ‘decolonisers’ themselves are disregarding, infantilising and imposing values on contemporary African thinkers.  This powerful, much-needed intervention questions whether today’s ‘decolonisation’ truly serves African empowerment. Táíwò’s is a bold challenge to respect African intellectuals as innovative adaptors, appropriators and synthesisers of ideas they have always seen as universally relevant.",
     "author": [
       {
         "family": "Táíwò",
-        "given": "Olúfẹmi O."
+        "given": "Olúfẹ́mi O."
       }
     ],
-    "call-number": "KZ6785",
     "citation-key": "taiwo2022e",
-    "collection-title": "Philosophy of race series",
-    "ISBN": "978-0-19-750890-9",
+    "ISBN": "978-1-78738-692-1",
     "issued": {
       "date-parts": [
         [
-          "2022"
+          "2022",
+          6
         ]
       ]
     },
-    "number-of-pages": "1",
-    "publisher": "Oxford University Press",
-    "publisher-place": "New York",
-    "source": "Library of Congress ISBN",
-    "title": "Reconsidering reparations: worldmaking in the case of climate crisis",
-    "title-short": "Reconsidering reparations",
+    "language": "en",
+    "note": "OCLC: 1276933360",
+    "publisher": "HURST",
+    "publisher-place": "S.l.",
+    "source": "Open WorldCat",
+    "title": "Against Decolonisation: Taking African Agency Seriously.",
+    "title-short": "AGAINST DECOLONISATION",
     "type": "book"
   }
 ]
