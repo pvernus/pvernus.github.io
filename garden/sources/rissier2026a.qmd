@@ -2,8 +2,9 @@
 type: source
 title: "Contre l'écologie de guerre"
 zotero-key: rissier2026a
-tags: []
+tags: [political-ecology, war]
 related: []
+garden-tags: [political-ecology, war]
 authors: "Rissier V."
 published: "2026"
 date-added: "2026-04-27"
@@ -19,7 +20,7 @@ isbn: "978-2-84303-355-1"
 
 ## Tags
 
-<!-- none yet -->
+[political-ecology](../../garden.html#tag=political-ecology){.tag} [war](../../garden.html#tag=war){.tag}
 
 ## Related to
 

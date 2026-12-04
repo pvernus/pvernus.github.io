@@ -294,3 +294,34 @@ body.quarto-dark #garden-help .btn-close {
   background-color: #5c1e4c;
   border-color: #5c1e4c;
 }
+
+/* Garden help modal — graph legend (link types) */
+.garden-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.garden-legend-row {
+  display: block;
+}
+
+.garden-legend-row svg {
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+
+/* Garden list — banner shown while the list is filtered by a tag */
+.garden-tag-filter {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: #555555;
+}
+
+/* Tag badges that are links (source-note Tags section) keep the badge look */
+a.tag,
+a.tag:hover {
+  color: #5c1e4c;
+  text-decoration: none;
+}

@@ -2,8 +2,9 @@
 type: source
 title: "Everything for everyone: an oral history of the New York commune, 2052-2072"
 zotero-key: obrien2022
-tags: []
+tags: [fiction, utopia]
 related: []
+garden-tags: [fiction, utopia]
 authors: "O'Brien M. E. & Abdelhadi E."
 published: "2022"
 date-added: "2026-05-06"
@@ -19,7 +20,7 @@ isbn: "978-1-942173-58-8"
 
 ## Tags
 
-<!-- none yet -->
+[fiction](../../garden.html#tag=fiction){.tag} [utopia](../../garden.html#tag=utopia){.tag}
 
 ## Related to
 

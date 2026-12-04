@@ -2,8 +2,9 @@
 type: source
 title: "Against Decolonisation: Taking African Agency Seriously."
 zotero-key: taiwo2022e
-tags: []
+tags: [decolonisation]
 related: []
+garden-tags: [decolonisation]
 authors: "Táíwò O. O."
 published: "2022-06"
 date-added: "2022-06-11"
@@ -21,7 +22,7 @@ isbn: "978-1-78738-692-1"
 
 ## Tags
 
-<!-- none yet -->
+[decolonisation](../../garden.html#tag=decolonisation){.tag}
 
 ## Related to
 

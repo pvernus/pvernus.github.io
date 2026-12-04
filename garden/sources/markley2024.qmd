@@ -2,8 +2,9 @@
 type: source
 title: "Le déluge: roman"
 zotero-key: markley2024
-tags: []
+tags: [fiction]
 related: []
+garden-tags: [fiction]
 authors: "Markley S. & Recoursé C."
 published: "2024"
 date-added: "2026-05-06"
@@ -21,7 +22,7 @@ isbn: "978-2-226-47556-5"
 
 ## Tags
 
-<!-- none yet -->
+[fiction](../../garden.html#tag=fiction){.tag}
 
 ## Related to
 

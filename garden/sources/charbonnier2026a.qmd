@@ -2,8 +2,9 @@
 type: source
 title: "L'écologie de guerre totale"
 zotero-key: charbonnier2026a
-tags: []
+tags: [political-ecology, war]
 related: []
+garden-tags: [political-ecology, war]
 authors: "Charbonnier P."
 published: "2026-03-24"
 date-added: "2026-03-26"
@@ -21,7 +22,7 @@ year: 2026
 
 ## Tags
 
-<!-- none yet -->
+[political-ecology](../../garden.html#tag=political-ecology){.tag} [war](../../garden.html#tag=war){.tag}
 
 ## Related to
 

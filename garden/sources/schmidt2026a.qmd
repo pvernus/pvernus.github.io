@@ -2,8 +2,9 @@
 type: source
 title: "Made in Spain: Surveillance tech banned in EU booms in India"
 zotero-key: schmidt2026a
-tags: []
+tags: [surveillance, technology]
 related: [schmidt2026, schwope2025]
+garden-tags: [surveillance, technology]
 authors: "Schmidt N. et al."
 published: "2026-07-15"
 date-added: "2026-07-29"
@@ -21,12 +22,12 @@ year: 2026
 
 ## Tags
 
-<!-- none yet -->
+[surveillance](../../garden.html#tag=surveillance){.tag} [technology](../../garden.html#tag=technology){.tag}
 
 ## Related to
 
-- [Schmidt & Coelho (2026)](schmidt2026.qmd) — Blocked in Europe, deployed abroad: The facial recognition s
-- [Schwope & Schröder (2025)](schwope2025.qmd) — A Socio-Ecological Vision for AI
+- [Schmidt & Coelho (2026)](schmidt2026.qmd)
+- [Schwope & Schröder (2025)](schwope2025.qmd)
 
 ## Cited in
 

@@ -2,8 +2,9 @@
 type: source
 title: "Le défi existentiel de Kimi"
 zotero-key: aresu2026
-tags: [ai, china, open-source, openai, silicon-valley, soft-power, technology]
+tags: [ai, china, geopolitics, open-source, openai, silicon-valley, soft-power, technology]
 related: [farrow2026]
+garden-tags: [ai, geopolitics, technology]
 authors: "Aresu A."
 published: "2026-07-27"
 date-added: "2026-07-28"
@@ -21,11 +22,11 @@ year: 2026
 
 ## Tags
 
-<!-- none yet -->
+[ai](../../garden.html#tag=ai){.tag} [geopolitics](../../garden.html#tag=geopolitics){.tag} [technology](../../garden.html#tag=technology){.tag}
 
 ## Related to
 
-- [Farrow & Marantz (2026)](farrow2026.qmd) — Sam Altman May Control Our Future—Can He Be Trusted?
+- [Farrow & Marantz (2026)](farrow2026.qmd)
 
 ## Cited in
 

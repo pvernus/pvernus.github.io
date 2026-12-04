@@ -2,8 +2,9 @@
 type: source
 title: "La naissance de l’écologie de guerre"
 zotero-key: charbonnier2022a
-tags: []
+tags: [geopolitics, political-ecology, war]
 related: []
+garden-tags: [geopolitics, political-ecology, war]
 authors: "Charbonnier P."
 published: "2022-03-18"
 date-added: "2022-03-28"
@@ -21,7 +22,7 @@ year: 2022
 
 ## Tags
 
-<!-- none yet -->
+[geopolitics](../../garden.html#tag=geopolitics){.tag} [political-ecology](../../garden.html#tag=political-ecology){.tag} [war](../../garden.html#tag=war){.tag}
 
 ## Related to
 

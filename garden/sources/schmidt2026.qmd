@@ -2,8 +2,9 @@
 type: source
 title: "Blocked in Europe, deployed abroad: The facial recognition system monitoring Brazil’s schoolchildren"
 zotero-key: schmidt2026
-tags: []
+tags: [surveillance, technology]
 related: [schmidt2026a, schwope2025]
+garden-tags: [surveillance, technology]
 authors: "Schmidt N. & Coelho L."
 published: "2026-03-13"
 date-added: "2026-07-29"
@@ -21,12 +22,12 @@ year: 2026
 
 ## Tags
 
-<!-- none yet -->
+[surveillance](../../garden.html#tag=surveillance){.tag} [technology](../../garden.html#tag=technology){.tag}
 
 ## Related to
 
-- [Schmidt et al. (2026)](schmidt2026a.qmd) — Made in Spain: Surveillance tech banned in EU booms in India
-- [Schwope & Schröder (2025)](schwope2025.qmd) — A Socio-Ecological Vision for AI
+- [Schmidt et al. (2026)](schmidt2026a.qmd)
+- [Schwope & Schröder (2025)](schwope2025.qmd)
 
 ## Cited in
 

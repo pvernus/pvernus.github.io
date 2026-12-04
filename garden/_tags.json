@@ -1,0 +1,84 @@
+{
+  "tags": [
+    {
+      "tag": "climate-politics",
+      "definition": "Power, conflict and institutions around climate policy, domestic and international"
+    },
+    {
+      "tag": "climate-justice",
+      "definition": "Responsibility, burden-sharing and equity in the climate crisis"
+    },
+    {
+      "tag": "political-ecology",
+      "definition": "Society–nature relations; ecological class and ecological conflict"
+    },
+    {
+      "tag": "war",
+      "definition": "War, militarisation and security, including the ecological turn of security politics"
+    },
+    {
+      "tag": "energy-transition",
+      "definition": "Decarbonisation, fossil fuels and the clean-energy transition"
+    },
+    {
+      "tag": "adaptation",
+      "definition": "Adapting to climate impacts: vulnerability, resilience, disaster risk"
+    },
+    {
+      "tag": "political-economy",
+      "definition": "Distributive politics, state–market relations, political cleavages"
+    },
+    {
+      "tag": "collective-action",
+      "definition": "Global public goods, cooperation and free riding"
+    },
+    {
+      "tag": "foreign-aid",
+      "definition": "Development finance, aid allocation and delivery"
+    },
+    {
+      "tag": "geopolitics",
+      "definition": "Great-power rivalry, empire and the tech cold war"
+    },
+    {
+      "tag": "decolonisation",
+      "definition": "Colonialism, empire and African agency"
+    },
+    {
+      "tag": "technology",
+      "definition": "Technology and society in general: digital infrastructure, innovation, technical systems"
+    },
+    {
+      "tag": "ai",
+      "definition": "The AI industry, its politics and its ecological costs"
+    },
+    {
+      "tag": "big-tech",
+      "definition": "Concentration of power in tech firms and their entanglement with states"
+    },
+    {
+      "tag": "surveillance",
+      "definition": "Surveillance technology, its use and its export"
+    },
+    {
+      "tag": "political-thought",
+      "definition": "History of political ideas: liberty, abundance, the state"
+    },
+    {
+      "tag": "utopia",
+      "definition": "Imagined futures and post-capitalist designs"
+    },
+    {
+      "tag": "fiction",
+      "definition": "Novels and speculative fiction"
+    },
+    {
+      "tag": "feminism",
+      "definition": "Feminist, including Black feminist, thought"
+    },
+    {
+      "tag": "causal-inference",
+      "definition": "Research designs that identify causal effects: DiD, event studies, IV, RDD"
+    }
+  ]
+}

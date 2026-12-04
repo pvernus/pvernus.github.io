@@ -2,8 +2,9 @@
 type: source
 title: "Toppling the AI Empire"
 zotero-key: hao2026a
-tags: [ai, empire, openai, technology]
+tags: [ai, big-tech, empire, openai, technology]
 related: [broca2026, schwope2025]
+garden-tags: [ai, big-tech, technology]
 authors: "Hao K."
 published: "2026-07-09"
 date-added: "2026-07-27"
@@ -19,12 +20,12 @@ year: 2026
 
 ## Tags
 
-<!-- none yet -->
+[ai](../../garden.html#tag=ai){.tag} [big-tech](../../garden.html#tag=big-tech){.tag} [technology](../../garden.html#tag=technology){.tag}
 
 ## Related to
 
-- [Broca (2026)](broca2026.qmd) — Les noces de l'IA et de l'État
-- [Schwope & Schröder (2025)](schwope2025.qmd) — A Socio-Ecological Vision for AI
+- [Broca (2026)](broca2026.qmd)
+- [Schwope & Schröder (2025)](schwope2025.qmd)
 
 ## Cited in
 

@@ -2,8 +2,9 @@
 type: source
 title: "Où Atterrir ? Comment S'orienter en Politique"
 zotero-key: latour2017
-tags: []
+tags: [political-ecology, political-thought]
 related: []
+garden-tags: [political-ecology, political-thought]
 authors: "Latour B."
 published: "2017"
 date-added: "2026-05-06"
@@ -21,7 +22,7 @@ isbn: "978-2-7071-9781-8"
 
 ## Tags
 
-<!-- none yet -->
+[political-ecology](../../garden.html#tag=political-ecology){.tag} [political-thought](../../garden.html#tag=political-thought){.tag}
 
 ## Related to
 

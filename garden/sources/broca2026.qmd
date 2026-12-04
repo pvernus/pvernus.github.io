@@ -2,8 +2,9 @@
 type: source
 title: "Les noces de l'IA et de l'État"
 zotero-key: broca2026
-tags: [ia, imperialism, state-capitalism, technofascism, technofeodalism]
+tags: [ai, big-tech, ia, imperialism, state-capitalism, technofascism, technofeodalism, technology]
 related: [hao2026a]
+garden-tags: [ai, big-tech, technology]
 authors: "Broca S."
 published: "2026-04-01"
 date-added: "2026-07-29"
@@ -21,11 +22,11 @@ year: 2026
 
 ## Tags
 
-<!-- none yet -->
+[ai](../../garden.html#tag=ai){.tag} [big-tech](../../garden.html#tag=big-tech){.tag} [technology](../../garden.html#tag=technology){.tag}
 
 ## Related to
 
-- [Hao (2026)](hao2026a.qmd) — Toppling the AI Empire
+- [Hao (2026)](hao2026a.qmd)
 
 ## Cited in
 

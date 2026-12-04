@@ -2,7 +2,7 @@
 type: writing
 title: "2026-07-28"
 date: 2026-07-28
-tags: [china, ai, technology, openai, silicon-valley, open-source, soft-power]
+tags: [china, ai, technology, openai, silicon-valley, open-source, soft-power, big-tech, political-ecology, surveillance]
 ---
 
 In *Le Grand Continent*, Alessandro Aresu wrote a profile of Yang Zhilin, the CEO of Kimi, the Chinese AI firm, following the release of the firm's latest model: Kimi K3.

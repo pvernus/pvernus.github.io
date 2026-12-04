@@ -636,8 +636,7 @@ def related_lines(related_keys, by_key):
         year = fmt_year(ritem)
         if year:
             label = f"{label} ({year})"
-        snippet = ritem.get("title", key)[:60]
-        lines.append(f"- [{label}]({key}.qmd) — {snippet}")
+        lines.append(f"- [{label}]({key}.qmd)")
     return lines
 
 
@@ -648,9 +647,10 @@ def cited_lines(citing_notes):
 
 
 def tag_lines(garden_tags):
+    """Each tag links to the garden list filtered to that tag (garden.html#tag=…)."""
     if not garden_tags:
         return ["<!-- none yet -->"]
-    return [" ".join(f"[{t}]{{.tag}}" for t in garden_tags)]
+    return [" ".join(f"[{t}](../../garden.html#tag={t}){{.tag}}" for t in garden_tags)]
 
 
 def build_source_note(key, item, related_keys, by_key, citing_notes, zotero_tags,
@@ -682,6 +682,7 @@ def build_source_note(key, item, related_keys, by_key, citing_notes, zotero_tags
         f"zotero-key: {key}",
         f"tags: [{', '.join(tags)}]",
         f"related: [{', '.join(related_keys)}]",
+        f"garden-tags: [{', '.join(garden_tags)}]",
     ]
     if authors:    fm.append(f"authors: {_yaml_str(authors)}")
     if published:  fm.append(f"published: {_yaml_str(published)}")

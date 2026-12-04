@@ -13,7 +13,7 @@ const yearMonth = (s) => (s ? String(s).slice(0, 7) : "");
      const external = !!item.url;
      const date = yearMonth(item.published);
 %>
-  <li class="garden-list-item" <%= metadataAttrs(item) %>>
+  <li class="garden-list-item" <%= metadataAttrs(item) %> data-garden-tags="<%= (item["garden-tags"] || []).join(" ") %>">
     <a class="garden-list-title" href="<%- href %>" title="<%= item.title %>"<% if (external) { %> target="_blank" rel="noopener"<% } %>><%= item.title %></a>
     <span class="garden-list-sep">|</span><span class="garden-list-date"><%= date %></span>
     <span class="garden-list-sep">|</span><span class="garden-list-author" title="<%= item.authors || "" %>"><%= item.authors || "" %></span>

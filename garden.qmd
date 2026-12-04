@@ -7,7 +7,7 @@ listing:
   template: garden/_list.ejs
   sort: "date-added desc"
   page-size: 10
-  fields: [title, authors, published, date-added, url]
+  fields: [title, authors, published, date-added, url, garden-tags]
   sort-ui: false
   filter-ui: false
   feed: false
@@ -32,6 +32,15 @@ The primary audience is myself. The goal is to encourage serendipitous reading a
 
 - [Writing notes]{.garden-key-writing}: thought fragments based on my readings with hyperlinks to other notes and sources.
 - [Source notes]{.garden-key-source}: metadata from a Zotero document + a list of writing notes in which the source appears.
+
+**Reading the graph.** Hover over a node to see its title; click it to open the note.
+
+::: {.garden-legend}
+<span class="garden-legend-row"><svg width="22" height="10" aria-hidden="true"><line x1="0" y1="5" x2="22" y2="5" stroke="#888" stroke-width="1.5"/></svg> a writing note cites a source</span>
+<span class="garden-legend-row"><svg width="22" height="10" aria-hidden="true"><line x1="0" y1="5" x2="22" y2="5" stroke="#b7d9b7" stroke-width="1" stroke-dasharray="4,3"/></svg> two writing notes share a tag or a source</span>
+<span class="garden-legend-row"><svg width="22" height="10" aria-hidden="true"><line x1="0" y1="5" x2="22" y2="5" stroke="#2d6a4f" stroke-width="1.5"/></svg> two sources are related (Zotero Related Items)</span>
+<span class="garden-legend-row"><svg width="22" height="10" aria-hidden="true"><line x1="0" y1="5" x2="22" y2="5" stroke="#c9a9bf" stroke-width="1" stroke-dasharray="2,3"/></svg> two sources share a garden tag</span>
+:::
 :::
 :::
 :::
@@ -81,7 +90,9 @@ graphData = fetch("garden/links.json")
 
   const svg = d3.create("svg")
     .attr("viewBox", [0, 0, W, H])
-    .attr("width", "100%")
+    .attr("width", "85%")             // a little narrower than the text column
+    .style("display", "block")
+    .style("margin", "0 auto")
     .style("font-family", "serif")
     .style("background", "transparent");
 
@@ -100,10 +111,10 @@ graphData = fetch("garden/links.json")
     .force("collision", d3.forceCollide(d => r(d) + 4));
 
   const EDGE_STYLE = {
-    cites:   {color: "#888",    width: 1.5, dash: null,  label: "Cites"},
-    shared:  {color: "#b7d9b7", width: 1,   dash: "4,3", label: "Shared tag or source (notes)"},
-    related: {color: "#2d6a4f", width: 1.5, dash: null,  label: "Related"},
-    tag:     {color: "#c9a9bf", width: 1,   dash: "2,3", label: "Shared tag (sources)"},
+    cites:   {color: "#888",    width: 1.5, dash: null},
+    shared:  {color: "#b7d9b7", width: 1,   dash: "4,3"},
+    related: {color: "#2d6a4f", width: 1.5, dash: null},
+    tag:     {color: "#c9a9bf", width: 1,   dash: "2,3"},
   };
 
   const link = svg.append("g")
@@ -139,15 +150,9 @@ graphData = fetch("garden/links.json")
     .attr("r", r)
     .attr("fill", d => d.type === "writing" ? "#90ee90" : "#2d6a4f");
 
-  nodeG.append("text")
-    .text(d => d.title.length > 22 ? d.title.slice(0, 20) + "…" : d.title)
-    .attr("x", d => r(d) + 3).attr("y", 4)
-    .attr("font-size", 9).attr("fill", "#555")
-    .style("pointer-events", "none");
-
-  // Hard bound: whatever the forces do, no node leaves the frame. LABEL_ROOM
-  // reserves space to the right of a node so its title stays readable.
-  const LABEL_ROOM = 96;   // ~22 chars at font-size 9, the title truncation limit
+  // Hard bound: whatever the forces do, no node leaves the frame. Nodes carry no
+  // labels (titles show on hover), so no room is reserved beside them.
+  const LABEL_ROOM = 0;
   const clamp = d => {
     const rad = r(d) + 2;
     d.x = Math.max(rad, Math.min(W - rad - LABEL_ROOM, d.x));
@@ -162,22 +167,6 @@ graphData = fetch("garden/links.json")
     nodeG.attr("transform", d => `translate(${d.x},${d.y})`);
   });
 
-  // Legend: node types, then only the edge types present in the data.
-  const present = new Set(links.map(l => l.type));
-  const edgeRows = Object.entries(EDGE_STYLE).filter(([t]) => present.has(t));
-  const legend = svg.append("g")
-    .attr("transform", `translate(16,${H - 16 - (1 + edgeRows.length) * 18})`);
-  [{color:"#90ee90", label:"Writing note"}, {color:"#2d6a4f", label:"Source note"}].forEach(({color, label}, i) => {
-    legend.append("circle").attr("cx", 7).attr("cy", i * 18).attr("r", 6).attr("fill", color);
-    legend.append("text").attr("x", 18).attr("y", i * 18 + 4).attr("font-size", 10).attr("fill", "#555").text(label);
-  });
-  edgeRows.forEach(([, st], j) => {
-    const y = (2 + j) * 18;
-    legend.append("line").attr("x1", 0).attr("x2", 14).attr("y1", y).attr("y2", y)
-      .attr("stroke", st.color).attr("stroke-width", st.width).attr("stroke-dasharray", st.dash);
-    legend.append("text").attr("x", 18).attr("y", y + 4).attr("font-size", 10).attr("fill", "#555").text(st.label);
-  });
-
   invalidation.then(() => tip.remove());
   return svg.node();
 }
@@ -185,5 +174,51 @@ graphData = fetch("garden/links.json")
 
 ## Recently planted
 
+<p id="garden-tag-filter" class="garden-tag-filter" hidden></p>
+
 ::: {#garden-list}
 :::
+
+<script>
+// Tag filter for the Recently planted list. Source notes link their tags to
+// garden.html#tag=<tag>; this narrows the list (list.js, pagination kept) to the
+// sources carrying that tag and shows which tag is active.
+window.addEventListener("load", function () {
+  var list = (window["quarto-listings"] || {})["listing-garden-list"];
+  var banner = document.getElementById("garden-tag-filter");
+  if (!list || !banner) return;
+
+  function apply() {
+    var m = window.location.hash.match(/^#tag=([\w-]+)$/);
+    if (!m) {
+      list.filter();
+      banner.hidden = true;
+      return;
+    }
+    var tag = m[1];
+    list.filter(function (item) {
+      var tags = (item.elm.getAttribute("data-garden-tags") || "").split(" ");
+      return tags.indexOf(tag) !== -1;
+    });
+    banner.innerHTML = "";
+    banner.append("Tagged ");
+    var b = document.createElement("strong");
+    b.textContent = tag;
+    banner.append(b, " · ");
+    var all = document.createElement("a");
+    all.href = "#";
+    all.textContent = "show all";
+    all.addEventListener("click", function (e) {
+      e.preventDefault();
+      history.replaceState(null, "", window.location.pathname);
+      apply();
+    });
+    banner.append(all);
+    banner.hidden = false;
+    banner.scrollIntoView({ block: "start" });
+  }
+
+  window.addEventListener("hashchange", apply);
+  apply();
+});
+</script>

@@ -2,8 +2,9 @@
 type: source
 title: "Abondance et liberté : Une histoire environnementale des idées politiques"
 zotero-key: charbonnier2020a
-tags: [ecologie, liberté, philosophie-politique]
+tags: [ecologie, liberté, philosophie-politique, political-ecology, political-thought]
 related: []
+garden-tags: [political-ecology, political-thought]
 authors: "Charbonnier P."
 published: "2020"
 date-added: "2020-04-12"
@@ -17,7 +18,7 @@ year: 2020
 
 ## Tags
 
-<!-- none yet -->
+[political-ecology](../../garden.html#tag=political-ecology){.tag} [political-thought](../../garden.html#tag=political-thought){.tag}
 
 ## Related to
 
