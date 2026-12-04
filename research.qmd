@@ -5,7 +5,7 @@ title: "Research"
 ::: {.paper}
 <p class="paper-title">Rapid-Onset Natural Disasters and the Channels of Humanitarian Aid</p>
 
-<details>
+<details open>
 <summary>Abstract</summary>
 <p>When donors respond to rapid-onset natural disasters, they decide whether to channel aid through UN agencies or outside the multilateral system, through non-state organisations or the recipient government. I ask which channels become more likely to receive funding after such disasters. I combine UN Financial Tracking Service records of the organisations funded by OECD Development Assistance Committee members with physical measurements of floods, storms and earthquakes for 151 countries, and estimate effects with local projections difference-in-differences (LP-DiD). In the three months after an extreme onset, all three channels become more likely to be funded. Over six months, only non-state organisations remain significantly more likely to be funded in the main comparison, by 7.3 percentage points from a base of 34 percent. Funding through the recipient government does not rise more where the government is perceived as more effective, but it rises more where the government depends more on aid.</p>
 </details>
@@ -15,7 +15,7 @@ title: "Research"
 <p class="paper-title">Subnational Allocation of Geolocated Bilateral Adaptation Projects: A Global Analysis, 2010–2020</p>
 <p class="paper-meta">with <a href="https://pierrebeaucoral.github.io/" target="_blank" rel="noopener">Pierre Beaucoral</a></p>
 
-<details>
+<details open>
 <summary>Abstract</summary>
 <p>For three decades, climate agreements have pledged support for adaptation to countries “particularly vulnerable” to climate change, without saying how the finance is to be allocated within them. We build a dataset of adaptation-related projects committed over 2010–2020 by 19 bilateral donors, each a developed-country Party to the climate convention over the period. Projects whose documents name a place are geolocated in the 29,099 second-level administrative regions of the 152 developing-country (Non-Annex I) Parties to the convention. Separating hazard from exposure (population) and from vulnerability (human development and political power), we ask whether projects follow hazard and whether, at high hazard, they prioritize poorer regions or regions with less political power. Within countries, projects go more often to regions at high coastal hazard, but dryland hazard shows none and heat hazard, if anything, the opposite. At high hazard, poorer regions and regions with less political power receive projects about as often as other regions of their country, and we find no evidence of priority. As Parties adopted the Belém Adaptation Indicators to track progress on adaptation under the Paris Agreement, tracking finance within countries would require project documents to systematically record where projects are implemented.</p>
 </details>
@@ -25,7 +25,7 @@ title: "Research"
 <p class="paper-title">Disasters, Discretion and Domestic Suppliers in World Bank Contracting</p>
 <p class="paper-meta">with <a href="https://lavillecamille.netlify.app/" target="_blank" rel="noopener">Camille Laville</a></p>
 
-<details>
+<details open>
 <summary>Abstract</summary>
 <p>The World Bank finances thousands of investment projects in low- and middle-income countries, and disasters hit many of them during implementation. This paper examines whether a rapid-onset natural disaster that hits a project changes whether its procurement contracts go to domestic or foreign suppliers. Such a disaster can change supplier origin through composition, what a project needs to buy, and through behaviour, how a borrower's implementing agency awards contracts under the Bank's procurement rules. We argue that urgency can widen the agency's discretion, leaving more room to award contracts to domestic suppliers. We combine satellite and model data on floods, storms and earthquakes with 255,599 contract awards of geolocated World Bank investment projects in 137 countries, approved in fiscal years 2000 to 2020. In a difference-in-differences event-study design that exploits when disasters hit, we compare projects hit at the same number of months since approval with projects hit later.</p>
 </details>
