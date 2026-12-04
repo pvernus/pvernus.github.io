@@ -133,3 +133,41 @@ body.quarto-light .about-link[href*="deezer"] {
 body.quarto-light .navbar-nav li:has(a[href*="blog"]) {
   display: none;
 }
+
+/* Research page — paper entries (layout after a plain academic list:
+   title, muted co-author line, collapsible abstract) */
+.paper {
+  margin: 0 0 1.5rem;
+}
+
+.paper .paper-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.paper .paper-meta {
+  color: #6c757d;
+  font-size: 0.95rem;
+  margin: 0.1rem 0 0;
+}
+
+.paper details {
+  margin-top: 0.4rem;
+}
+
+.paper summary {
+  cursor: pointer;
+  color: #5c1e4c;
+  font-size: 0.9rem;
+  width: fit-content;
+}
+
+.paper details p {
+  background-color: rgba(92, 30, 76, 0.05);
+  border-left: 3px solid #5c1e4c;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+}

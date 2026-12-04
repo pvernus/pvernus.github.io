@@ -20,6 +20,7 @@ website:
     llms-txt: true
     right:
       - cv.qmd
+      - research.qmd
       - garden.qmd
       - text: "Help"
         href: blog/index.qmd
