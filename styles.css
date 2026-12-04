@@ -186,3 +186,56 @@ body.quarto-light .navbar-nav li:has(a[href*="blog"]) {
   text-align: justify;
   hyphens: auto;
 }
+
+/* Garden page — circled "?" after the title, opens the #garden-help modal */
+.garden-help-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-left: 0.6rem;
+  padding: 0;
+  vertical-align: middle;
+  border: 1.5px solid #5c1e4c;
+  border-radius: 50%;
+  background: transparent;
+  color: #5c1e4c;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.garden-help-btn:hover,
+.garden-help-btn:focus-visible {
+  background-color: #5c1e4c;
+  color: #ffffff;
+}
+
+#garden-help .modal-title {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+/* Garden colour key (matches the network graph node colours) */
+.garden-key-writing {
+  font-weight: 700;
+  color: #90ee90;
+}
+
+.garden-key-source {
+  font-weight: 700;
+  color: #2d6a4f;
+}
+
+/* Garden modal — same palette in both modes (darkly would paint it #303030) */
+#garden-help .modal-content,
+body.quarto-dark #garden-help .modal-content {
+  background-color: #F4F4F4 !important;
+  color: #333333 !important;
+}
+
+body.quarto-dark #garden-help .btn-close {
+  filter: none;
+}

@@ -3,6 +3,14 @@ title: "Garden"
 toc: false
 ---
 
+::: {#garden-help .modal .fade tabindex="-1" aria-labelledby="garden-help-label" aria-hidden="true"}
+::: {.modal-dialog .modal-dialog-centered .modal-dialog-scrollable}
+::: {.modal-content}
+::: {.modal-header}
+<h2 class="modal-title" id="garden-help-label">About the garden</h2>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+:::
+::: {.modal-body}
 This page is an experiment. It draws inspiration from two sources:
 
 - the [IndieWeb](https://indieweb.org) movement:
@@ -12,8 +20,28 @@ This page is an experiment. It draws inspiration from two sources:
 
 The primary audience is myself. The goal is to encourage serendipitous reading and to archive thought trails. There is no predefined hierarchical or timeline-based order. The foundations are kept as simple as possible so that the garden's structure can emerge endogenously.
 
-- <span style="font-weight:bold;color:#90ee90">Writing notes</span>: thought fragments based on my readings with hyperlinks to other notes and sources.
-- <span style="font-weight:bold;color:#2d6a4f">Source notes</span>: metadata from a Zotero document + a list of writing notes in which the source appears.
+- [Writing notes]{.garden-key-writing}: thought fragments based on my readings with hyperlinks to other notes and sources.
+- [Source notes]{.garden-key-source}: metadata from a Zotero document + a list of writing notes in which the source appears.
+:::
+:::
+:::
+:::
+
+<script>
+// Circled "?" after the page title; opens the #garden-help modal.
+document.addEventListener("DOMContentLoaded", function () {
+  var h1 = document.querySelector("#title-block-header h1.title");
+  if (!h1) return;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "garden-help-btn";
+  btn.setAttribute("data-bs-toggle", "modal");
+  btn.setAttribute("data-bs-target", "#garden-help");
+  btn.setAttribute("aria-label", "About the garden");
+  btn.textContent = "?";
+  h1.appendChild(btn);
+});
+</script>
 
 ```{ojs}
 //| echo: false
@@ -47,13 +75,6 @@ graphData = fetch("garden/links.json")
     .style("font-family", "serif")
     .style("background", "transparent");
 
-  // Arrow marker for "cites" edges
-  svg.append("defs").append("marker")
-    .attr("id", "arrow")
-    .attr("viewBox", "0 -4 8 8").attr("refX", 20).attr("refY", 0)
-    .attr("markerWidth", 5).attr("markerHeight", 5).attr("orient", "auto")
-    .append("path").attr("d", "M0,-4L8,0L0,4").attr("fill", "#888");
-
   // The graph is usually several disconnected clusters — a note links to its
   // sources, and to other notes only through a shared tag or citation. Plain
   // forceCenter just recentres the centroid without pulling anything, so
@@ -73,7 +94,6 @@ graphData = fetch("garden/links.json")
     .attr("stroke", d => d.type === "cites" ? "#888" : "#b7d9b7")
     .attr("stroke-width", d => d.type === "cites" ? 1.5 : 1)
     .attr("stroke-dasharray", d => d.type === "shared" ? "4,3" : null)
-    .attr("marker-end", d => d.type === "cites" ? "url(#arrow)" : null)
     .attr("opacity", 0.7);
 
   // Floating tooltip
