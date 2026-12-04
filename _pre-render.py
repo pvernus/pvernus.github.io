@@ -431,22 +431,32 @@ def fmt_published(item):
     return "-".join([str(y)] + [f"{int(x):02d}" for x in rest[:2]])
 
 
+def _initials(given):
+    """'Thomas J.' -> 'T. J.', 'Jean-Paul' -> 'J.-P.'."""
+    parts = []
+    for word in given.replace(".", " ").split():
+        parts.append("-".join(f"{w[0]}." for w in word.split("-") if w))
+    return " ".join(parts)
+
+
 def fmt_author_list(item):
-    """Full names for the garden list: "A", "A and B", "A, B and C", "A et al."."""
+    """Short author line for the garden list: "Clark J.", "Schmidt N. & Coelho L.",
+    "Schmidt N. et al." Institutions (CSL literal names) are kept whole."""
     people = item.get("author") or item.get("editor") or []
     names = []
     for p in people:
         if p.get("literal"):
             names.append(p["literal"])
         elif p.get("family"):
-            names.append(" ".join(x for x in (p.get("given"), p["family"]) if x))
+            ini = _initials(p.get("given") or "")
+            names.append(f"{p['family']} {ini}".strip())
     if not names:
         return ""
-    if len(names) > 3:
-        return f"{names[0]} et al."
     if len(names) == 1:
         return names[0]
-    return ", ".join(names[:-1]) + " and " + names[-1]
+    if len(names) == 2:
+        return f"{names[0]} & {names[1]}"
+    return f"{names[0]} et al."
 
 
 def fmt_url(item):

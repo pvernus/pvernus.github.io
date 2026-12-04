@@ -4,7 +4,7 @@ title: "Le déluge: roman"
 zotero-key: markley2024
 tags: []
 related: []
-authors: "Stephen Markley and Charles Recoursé"
+authors: "Markley S. & Recoursé C."
 published: "2024"
 date-added: "2026-05-06"
 publisher: "Albin Michel"

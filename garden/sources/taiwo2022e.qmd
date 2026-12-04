@@ -4,7 +4,7 @@ title: "Against Decolonisation: Taking African Agency Seriously."
 zotero-key: taiwo2022e
 tags: []
 related: []
-authors: "Olúfẹ́mi O. Táíwò"
+authors: "Táíwò O. O."
 published: "2022-06"
 date-added: "2022-06-11"
 publisher: "HURST"

@@ -4,7 +4,7 @@ title: "Les noces de l'IA et de l'État"
 zotero-key: broca2026
 tags: [ia, imperialism, state-capitalism, technofascism, technofeodalism]
 related: [hao2026a]
-authors: "Sébastien Broca"
+authors: "Broca S."
 published: "2026-04-01"
 date-added: "2026-07-29"
 url: "https://www.monde-diplomatique.fr/2026/04/BROCA/69462"

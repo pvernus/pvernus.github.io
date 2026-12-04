@@ -4,7 +4,7 @@ title: "Non-noyées : Leçons féministes Noires apprises auprès des mammifère
 zotero-key: gumbs2024
 tags: []
 related: []
-authors: "Alexis Pauline Gumbs"
+authors: "Gumbs A. P."
 published: "2024-11-13"
 date-added: "2026-05-06"
 publisher: "Les Liens Qui Liberent"

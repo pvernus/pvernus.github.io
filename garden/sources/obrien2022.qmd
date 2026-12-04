@@ -4,7 +4,7 @@ title: "Everything for everyone: an oral history of the New York commune, 2052-2
 zotero-key: obrien2022
 tags: []
 related: []
-authors: "M. E. O'Brien and Eman Abdelhadi"
+authors: "O'Brien M. E. & Abdelhadi E."
 published: "2022"
 date-added: "2026-05-06"
 publisher: "Common Notions"

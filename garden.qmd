@@ -1,6 +1,16 @@
 ---
 title: "Garden"
 toc: false
+listing:
+  id: garden-list
+  contents: "garden/sources/*.qmd"
+  template: garden/_list.ejs
+  sort: "date-added desc"
+  page-size: 10
+  fields: [title, authors, published, date-added, url]
+  sort-ui: false
+  filter-ui: false
+  feed: false
 ---
 
 ::: {#garden-help .modal .fade tabindex="-1" aria-labelledby="garden-help-label" aria-hidden="true"}
@@ -173,3 +183,7 @@ graphData = fetch("garden/links.json")
 }
 ```
 
+## Recently planted
+
+::: {#garden-list}
+:::

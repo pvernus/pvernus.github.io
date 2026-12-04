@@ -1,0 +1,22 @@
+<%
+// Garden list under the network graph: one line per source note,
+// "Title… | YYYY-MM | Author", as three aligned columns (CSS grid with fixed
+// date and author widths, so the separators line up on every page). Every cell is
+// always emitted, even empty, or a row would shift its columns.
+// Title links out to the source (url), falling back to the source note page.
+// Publication dates are stored at Zotero's precision: 2017, 2017-03 or 2017-03-15.
+const yearMonth = (s) => (s ? String(s).slice(0, 7) : "");
+%>
+<ul class="garden-list list">
+<% for (const item of items) {
+     const href = item.url || item.path;
+     const external = !!item.url;
+     const date = yearMonth(item.published);
+%>
+  <li class="garden-list-item" <%= metadataAttrs(item) %>>
+    <a class="garden-list-title" href="<%- href %>" title="<%= item.title %>"<% if (external) { %> target="_blank" rel="noopener"<% } %>><%= item.title %></a>
+    <span class="garden-list-sep">|</span><span class="garden-list-date"><%= date %></span>
+    <span class="garden-list-sep">|</span><span class="garden-list-author" title="<%= item.authors || "" %>"><%= item.authors || "" %></span>
+  </li>
+<% } %>
+</ul>

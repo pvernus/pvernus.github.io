@@ -4,7 +4,7 @@ title: "Sam Altman May Control Our Future—Can He Be Trusted?"
 zotero-key: farrow2026
 tags: []
 related: [aresu2026]
-authors: "Ronan Farrow and Andrew Marantz"
+authors: "Farrow R. & Marantz A."
 published: "2026-04-06"
 date-added: "2026-04-17"
 url: "https://www.newyorker.com/magazine/2026/04/13/sam-altman-may-control-our-future-can-he-be-trusted"

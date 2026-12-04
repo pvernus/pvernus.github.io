@@ -4,7 +4,7 @@ title: "AIM (Adaptive, Inclusive, Moral) Political Economy: Introduction and App
 zotero-key: ang2026a
 tags: [adaptive-political-economy, aim-adaptive-inclusive-moral, chinas-gilded-age, coevolutionary-development, how-china-escaped-the-poverty-trap, industrial-colonial, meta-institutions, paradigm, polytunity]
 related: []
-authors: "Yuen Yuen Ang"
+authors: "Ang Y. Y."
 published: "2026-02-02"
 date-added: "2026-04-01"
 url: "https://doi.org/10.1080/13600818.2026.2622283"

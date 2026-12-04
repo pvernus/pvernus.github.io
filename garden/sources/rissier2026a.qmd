@@ -4,7 +4,7 @@ title: "Contre l'écologie de guerre"
 zotero-key: rissier2026a
 tags: []
 related: []
-authors: "Vincent Rissier"
+authors: "Rissier V."
 published: "2026"
 date-added: "2026-04-27"
 publisher: "Dispute"

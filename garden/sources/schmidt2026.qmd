@@ -4,7 +4,7 @@ title: "Blocked in Europe, deployed abroad: The facial recognition system monito
 zotero-key: schmidt2026
 tags: []
 related: [schmidt2026a, schwope2025]
-authors: "Nico Schmidt and Leonardo Coelho"
+authors: "Schmidt N. & Coelho L."
 published: "2026-03-13"
 date-added: "2026-07-29"
 url: "https://www.investigate-europe.eu/posts/facial-recognition-software-ai-europe-brazil-school-children"

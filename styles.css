@@ -239,3 +239,58 @@ body.quarto-dark #garden-help .modal-content {
 body.quarto-dark #garden-help .btn-close {
   filter: none;
 }
+
+/* Garden list under the network graph — one line: "Title… | YYYY-MM | Author" */
+.garden-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.85rem;
+}
+
+.garden-list-item {
+  display: grid;
+  /* title | date | author — fixed side columns keep the "|" aligned across rows */
+  grid-template-columns: minmax(0, 1fr) auto 7ch auto minmax(0, 15rem);
+  column-gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #e3e3e3;
+  white-space: nowrap;
+}
+
+.garden-list-title,
+.garden-list-author {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.garden-list-title {
+  font-weight: 400;
+}
+
+.garden-list-sep {
+  color: #c4c8cd;
+}
+
+.garden-list-date,
+.garden-list-author {
+  color: #8a9099;
+}
+
+.garden-list-date {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Listing pagination — plum like the rest of the site, same in both modes */
+#garden-list .pagination .page-link {
+  color: #5c1e4c;
+  background-color: transparent;
+  border-color: #d9c9d4;
+}
+
+#garden-list .pagination .active .page-link {
+  color: #ffffff;
+  background-color: #5c1e4c;
+  border-color: #5c1e4c;
+}

@@ -4,7 +4,7 @@ title: "Made in Spain: Surveillance tech banned in EU booms in India"
 zotero-key: schmidt2026a
 tags: []
 related: [schmidt2026, schwope2025]
-authors: "Nico Schmidt, Mayank Aggarwal and Ignacio Carrascón"
+authors: "Schmidt N. et al."
 published: "2026-07-15"
 date-added: "2026-07-29"
 url: "https://www.investigate-europe.eu/posts/made-in-spain-surveillance-tech-banned-in-eu-booms-in-india?pk_kwd=AI%20Surveillance_India"

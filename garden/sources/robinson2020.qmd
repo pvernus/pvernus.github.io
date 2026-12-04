@@ -4,7 +4,7 @@ title: "The ministry for the future"
 zotero-key: robinson2020
 tags: [climate-change, science-fiction]
 related: []
-authors: "Kim Stanley Robinson"
+authors: "Robinson K. S."
 published: "2020"
 date-added: "2026-05-06"
 publisher: "Orbit"

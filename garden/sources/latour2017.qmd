@@ -4,7 +4,7 @@ title: "Où Atterrir ? Comment S'orienter en Politique"
 zotero-key: latour2017
 tags: []
 related: []
-authors: "Bruno Latour"
+authors: "Latour B."
 published: "2017"
 date-added: "2026-05-06"
 publisher: "La Decouverte Editions"

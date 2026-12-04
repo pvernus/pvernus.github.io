@@ -4,7 +4,7 @@ title: "Abondance et liberté : Une histoire environnementale des idées politiq
 zotero-key: charbonnier2020a
 tags: [ecologie, liberté, philosophie-politique]
 related: []
-authors: "Pierre Charbonnier"
+authors: "Charbonnier P."
 published: "2020"
 date-added: "2020-04-12"
 publisher: "La Découverte"

@@ -4,7 +4,7 @@ title: "Toppling the AI Empire"
 zotero-key: hao2026a
 tags: [ai, empire, openai, technology]
 related: [broca2026, schwope2025]
-authors: "Karen Hao"
+authors: "Hao K."
 published: "2026-07-09"
 date-added: "2026-07-27"
 url: "https://www.greeneuropeanjournal.eu/toppling-the-ai-empire/"

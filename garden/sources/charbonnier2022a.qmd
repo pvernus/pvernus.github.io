@@ -4,7 +4,7 @@ title: "La naissance de l’écologie de guerre"
 zotero-key: charbonnier2022a
 tags: []
 related: []
-authors: "Pierre Charbonnier"
+authors: "Charbonnier P."
 published: "2022-03-18"
 date-added: "2022-03-28"
 url: "https://legrandcontinent.eu/fr/2022/03/18/la-naissance-de-lecologie-de-guerre/"
