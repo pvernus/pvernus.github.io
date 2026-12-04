@@ -1,0 +1,32 @@
+---
+type: source
+title: "Bad COP, good COP"
+zotero-key: jacobs2026
+tags: [climate-politics]
+related: []
+garden-tags: [climate-politics]
+authors: "Jacobs M."
+published: "2026-11-23"
+date-added: "2026-12-04"
+url: "https://insidestory.org.au/bad-cop-good-cop/"
+publisher: "Inside Story"
+year: 2026
+---
+
+**Author:** Jacobs  
+**Publisher:** Inside Story  
+**Date:** 2026
+
+**Abstract:** Was this the failure the world needed?
+
+## Tags
+
+[climate-politics](../../garden.html#tag=climate-politics){.tag}
+
+## Related to
+
+<!-- none yet -->
+
+## Cited in
+
+<!-- none yet -->

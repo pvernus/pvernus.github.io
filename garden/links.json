@@ -37,6 +37,18 @@
       "path": "garden/notes/2026-07-28.html"
     },
     {
+      "id": "adam2026",
+      "type": "source",
+      "title": "The scramble for critical minerals",
+      "tags": [
+        "energy-transition",
+        "geopolitics",
+        "political-economy"
+      ],
+      "added": "2026-11-23",
+      "path": "garden/sources/adam2026.html"
+    },
+    {
       "id": "ang2026a",
       "type": "source",
       "title": "AIM (Adaptive, Inclusive, Moral) Political Economy: Introduction and A",
@@ -57,6 +69,29 @@
       ],
       "added": "2026-07-28",
       "path": "garden/sources/aresu2026.html"
+    },
+    {
+      "id": "arezki2026d",
+      "type": "source",
+      "title": "How to widen access to the critical minerals that the world needs",
+      "tags": [
+        "energy-transition",
+        "geopolitics",
+        "technology"
+      ],
+      "added": "2026-11-23",
+      "path": "garden/sources/arezki2026d.html"
+    },
+    {
+      "id": "arezki2027",
+      "type": "source",
+      "title": "The (hidden) Samaritan contest",
+      "tags": [
+        "foreign-aid",
+        "geopolitics"
+      ],
+      "added": "2026-12-01",
+      "path": "garden/sources/arezki2027.html"
     },
     {
       "id": "broca2026",
@@ -105,6 +140,16 @@
       "path": "garden/sources/charbonnier2026a.html"
     },
     {
+      "id": "deserranno2026",
+      "type": "source",
+      "title": "Last-Mile Delivery and the Future of Foreign Aid",
+      "tags": [
+        "foreign-aid"
+      ],
+      "added": "2026-11-23",
+      "path": "garden/sources/deserranno2026.html"
+    },
+    {
       "id": "farrow2026",
       "type": "source",
       "title": "Sam Altman May Control Our Future—Can He Be Trusted?",
@@ -137,6 +182,16 @@
       ],
       "added": "2026-07-27",
       "path": "garden/sources/hao2026a.html"
+    },
+    {
+      "id": "jacobs2026",
+      "type": "source",
+      "title": "Bad COP, good COP",
+      "tags": [
+        "climate-politics"
+      ],
+      "added": "2026-12-04",
+      "path": "garden/sources/jacobs2026.html"
     },
     {
       "id": "latour2017",
@@ -205,7 +260,7 @@
     {
       "id": "schmidt2026",
       "type": "source",
-      "title": "Blocked in Europe, deployed abroad: The facial recognition system moni",
+      "title": "Made in Spain: Surveillance tech banned in EU booms in India",
       "tags": [
         "surveillance",
         "technology"
@@ -216,7 +271,7 @@
     {
       "id": "schmidt2026a",
       "type": "source",
-      "title": "Made in Spain: Surveillance tech banned in EU booms in India",
+      "title": "Blocked in Europe, deployed abroad: The facial recognition system moni",
       "tags": [
         "surveillance",
         "technology"
@@ -239,7 +294,7 @@
     {
       "id": "taiwo2022e",
       "type": "source",
-      "title": "Against Decolonisation: Taking African Agency Seriously.",
+      "title": "Against Decolonisation: Taking African Agency Seriously",
       "tags": [
         "decolonisation"
       ],
@@ -354,6 +409,41 @@
       "type": "shared"
     },
     {
+      "source": "adam2026",
+      "target": "ang2026a",
+      "type": "tag"
+    },
+    {
+      "source": "adam2026",
+      "target": "aresu2026",
+      "type": "tag"
+    },
+    {
+      "source": "adam2026",
+      "target": "arezki2026d",
+      "type": "related"
+    },
+    {
+      "source": "adam2026",
+      "target": "arezki2027",
+      "type": "related"
+    },
+    {
+      "source": "adam2026",
+      "target": "charbonnier2022a",
+      "type": "tag"
+    },
+    {
+      "source": "aresu2026",
+      "target": "arezki2026d",
+      "type": "tag"
+    },
+    {
+      "source": "aresu2026",
+      "target": "arezki2027",
+      "type": "tag"
+    },
+    {
       "source": "aresu2026",
       "target": "broca2026",
       "type": "tag"
@@ -387,6 +477,46 @@
       "source": "aresu2026",
       "target": "schwope2025",
       "type": "tag"
+    },
+    {
+      "source": "arezki2026d",
+      "target": "arezki2027",
+      "type": "tag"
+    },
+    {
+      "source": "arezki2026d",
+      "target": "broca2026",
+      "type": "tag"
+    },
+    {
+      "source": "arezki2026d",
+      "target": "charbonnier2022a",
+      "type": "tag"
+    },
+    {
+      "source": "arezki2026d",
+      "target": "hao2026a",
+      "type": "tag"
+    },
+    {
+      "source": "arezki2026d",
+      "target": "schmidt2026",
+      "type": "tag"
+    },
+    {
+      "source": "arezki2026d",
+      "target": "schmidt2026a",
+      "type": "tag"
+    },
+    {
+      "source": "arezki2027",
+      "target": "charbonnier2022a",
+      "type": "tag"
+    },
+    {
+      "source": "arezki2027",
+      "target": "deserranno2026",
+      "type": "related"
     },
     {
       "source": "broca2026",

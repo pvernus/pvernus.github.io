@@ -1,24 +1,23 @@
 ---
 type: source
-title: "Blocked in Europe, deployed abroad: The facial recognition system monitoring Brazil’s schoolchildren"
+title: "Made in Spain: Surveillance tech banned in EU booms in India"
 zotero-key: schmidt2026
 tags: [surveillance, technology]
 related: [schmidt2026a, schwope2025]
 garden-tags: [surveillance, technology]
-authors: "Schmidt N. & Coelho L."
-published: "2026-03-13"
+authors: "Schmidt N. et al."
+published: "2026-07-15"
 date-added: "2026-07-29"
-url: "https://www.investigate-europe.eu/posts/facial-recognition-software-ai-europe-brazil-school-children"
+url: "https://www.investigate-europe.eu/posts/made-in-spain-surveillance-tech-banned-in-eu-booms-in-india?pk_kwd=AI%20Surveillance_India"
 publisher: "Investigate Europe"
 year: 2026
 ---
 
-**Author:** Schmidt & Coelho  
+**Author:** Schmidt et al.  
 **Publisher:** Investigate Europe  
-**Date:** 2026  
-**URL:** <https://www.investigate-europe.eu/posts/facial-recognition-software-ai-europe-brazil-school-children>
+**Date:** 2026
 
-**Abstract:** As Europe tries to restrict AI technologies at home, systems developed on the continent are being rolled out overseas. Investigate Europe tracks how Europe-made biometric software has embedded itself into Brazil’s education sector – with potential consequences far beyond the classroom.
+**Abstract:** From Delhi to Jaipur, India is rolling out facial recognition technology to monitor millions of its citizens. Investigate Europe has found that behind much of the software is Spanish company Herta Security – but critics argue the government promise of public safety is not the main aim.
 
 ## Tags
 
@@ -26,7 +25,7 @@ year: 2026
 
 ## Related to
 
-- [Schmidt et al. (2026)](schmidt2026a.qmd)
+- [Schmidt & Coelho (2026)](schmidt2026a.qmd)
 - [Schwope & Schröder (2025)](schwope2025.qmd)
 
 ## Cited in

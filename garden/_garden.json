@@ -1,4 +1,41 @@
 {
-  "last-intake": null,
-  "items": []
+  "last-intake": "2026-12-04",
+  "items": [
+    {
+      "key": "adam2026",
+      "added": "2026-11-23",
+      "related": [
+        "arezki2026d",
+        "arezki2027"
+      ]
+    },
+    {
+      "key": "arezki2026d",
+      "added": "2026-11-23",
+      "related": []
+    },
+    {
+      "key": "deserranno2026",
+      "added": "2026-11-23",
+      "related": [
+        "arezki2027",
+        "cruz2024a"
+      ]
+    },
+    {
+      "key": "arezki2027",
+      "added": "2026-12-01",
+      "related": [
+        "cruz2024a"
+      ]
+    },
+    {
+      "key": "jacobs2026",
+      "added": "2026-12-04",
+      "related": [
+        "aykut2014",
+        "hale2020"
+      ]
+    }
+  ]
 }

@@ -76,7 +76,7 @@
   },
   {
     "id": "broca2026",
-    "abstract": "par Sébastien Broca (avril 2026)",
+    "abstract": "Comment comprendre la montée en puissance et le rôle de l’industrie technologique américaine ? Dans la presse et les revues, les notions de « technoféodalisme », de « Lumières sombres », de « technofascisme » se disputent le podium de la percée conceptuelle à la mode. Une perspective historique incite à s’appuyer sur une idée plus ancienne, mais aussi plus solide : l’impérialisme.",
     "accessed": {
       "date-parts": [
         [
@@ -481,45 +481,6 @@
   },
   {
     "id": "schmidt2026",
-    "abstract": "As Europe tries to restrict AI technologies at home, systems developed on the continent are being rolled out overseas. Investigate Europe tracks how Europe-made biometric software has embedded itself into Brazil’s education sector – with potential consequences far beyond the classroom.",
-    "accessed": {
-      "date-parts": [
-        [
-          "2026",
-          7,
-          29
-        ]
-      ]
-    },
-    "author": [
-      {
-        "family": "Schmidt",
-        "given": "Nico"
-      },
-      {
-        "family": "Coelho",
-        "given": "Leonardo"
-      }
-    ],
-    "citation-key": "schmidt2026",
-    "container-title": "Investigate Europe",
-    "issued": {
-      "date-parts": [
-        [
-          "2026",
-          3,
-          13
-        ]
-      ]
-    },
-    "language": "en",
-    "title": "Blocked in Europe, deployed abroad: The facial recognition system monitoring Brazil’s schoolchildren",
-    "title-short": "Blocked in Europe, deployed abroad",
-    "type": "post-weblog",
-    "URL": "https://www.investigate-europe.eu/posts/facial-recognition-software-ai-europe-brazil-school-children"
-  },
-  {
-    "id": "schmidt2026a",
     "abstract": "From Delhi to Jaipur, India is rolling out facial recognition technology to monitor millions of its citizens. Investigate Europe has found that behind much of the software is Spanish company Herta Security – but critics argue the government promise of public safety is not the main aim.",
     "accessed": {
       "date-parts": [
@@ -544,7 +505,7 @@
         "given": "Ignacio"
       }
     ],
-    "citation-key": "schmidt2026a",
+    "citation-key": "schmidt2026",
     "container-title": "Investigate Europe",
     "issued": {
       "date-parts": [
@@ -560,6 +521,45 @@
     "title-short": "Made in Spain",
     "type": "post-weblog",
     "URL": "https://www.investigate-europe.eu/posts/made-in-spain-surveillance-tech-banned-in-eu-booms-in-india?pk_kwd=AI%20Surveillance_India"
+  },
+  {
+    "id": "schmidt2026a",
+    "abstract": "As Europe tries to restrict AI technologies at home, systems developed on the continent are being rolled out overseas. Investigate Europe tracks how Europe-made biometric software has embedded itself into Brazil’s education sector – with potential consequences far beyond the classroom.",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          7,
+          29
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Schmidt",
+        "given": "Nico"
+      },
+      {
+        "family": "Coelho",
+        "given": "Leonardo"
+      }
+    ],
+    "citation-key": "schmidt2026a",
+    "container-title": "Investigate Europe",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          3,
+          13
+        ]
+      ]
+    },
+    "language": "en",
+    "title": "Blocked in Europe, deployed abroad: The facial recognition system monitoring Brazil’s schoolchildren",
+    "title-short": "Blocked in Europe, deployed abroad",
+    "type": "post-weblog",
+    "URL": "https://www.investigate-europe.eu/posts/facial-recognition-software-ai-europe-brazil-school-children"
   },
   {
     "id": "schwope2025",
@@ -623,7 +623,7 @@
     "publisher": "HURST",
     "publisher-place": "S.l.",
     "source": "Open WorldCat",
-    "title": "Against Decolonisation: Taking African Agency Seriously.",
+    "title": "Against Decolonisation: Taking African Agency Seriously",
     "title-short": "AGAINST DECOLONISATION",
     "type": "book"
   }

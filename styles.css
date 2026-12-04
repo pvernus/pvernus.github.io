@@ -325,3 +325,16 @@ a.tag:hover {
   color: #5c1e4c;
   text-decoration: none;
 }
+
+/* Source notes — "Source" column in the title block (items without a DOI): the full
+   URL as link text, cut with an ellipsis to fit its column; the href keeps it whole. */
+.quarto-title-meta-source {
+  min-width: 0;
+}
+
+.quarto-title-meta-source a.source-url {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

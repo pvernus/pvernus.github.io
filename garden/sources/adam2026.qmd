@@ -1,0 +1,34 @@
+---
+type: source
+title: "The scramble for critical minerals"
+zotero-key: adam2026
+tags: [energy-transition, geopolitics, political-economy]
+related: [arezki2026d, arezki2027]
+garden-tags: [energy-transition, geopolitics, political-economy]
+authors: "Adam C. et al."
+published: "2026-03-01"
+date-added: "2026-11-23"
+url: "https://doi.org/10.1093/oxrep/grag010"
+publisher: "Oxford Review of Economic Policy"
+year: 2026
+doi: "10.1093/oxrep/grag010"
+---
+
+**Author:** Adam et al.  
+**Publisher:** Oxford Review of Economic Policy  
+**Date:** 2026
+
+**Abstract:** This paper examines economic and geopolitical consequences of the current phase of superpower competition to secure access to the critical minerals that are central to the global energy transition, digitalization, and the AI-led transformation of the global economy. We first review the upstream mining of critical minerals, which takes place primarily in developing countries, before considering downstream elements of critical mineral supply chains, including the central role of China in the processing of these minerals. We discuss the socio-economic and environmental consequences associated with the race for critical minerals and conclude with a discussion of policies that may be deployed to support equitable and sustainable management of these minerals in an era of unprecedented technological and geopolitical uncertainty.
+
+## Tags
+
+[energy-transition](../../garden.html#tag=energy-transition){.tag} [geopolitics](../../garden.html#tag=geopolitics){.tag} [political-economy](../../garden.html#tag=political-economy){.tag}
+
+## Related to
+
+- [Arezki & Rota-Graziosi (2026)](arezki2026d.qmd)
+- [Arezki et al. (2027)](arezki2027.qmd)
+
+## Cited in
+
+<!-- none yet -->

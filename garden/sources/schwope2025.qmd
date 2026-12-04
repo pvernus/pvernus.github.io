@@ -15,8 +15,7 @@ year: 2025
 
 **Author:** Schwope & Schröder  
 **Publisher:** Green European Journal  
-**Date:** 2025  
-**URL:** <https://www.greeneuropeanjournal.eu/a-socio-ecological-vision-for-ai/>
+**Date:** 2025
 
 **Abstract:** We need a new narrative that foregrounds artificial intelligence as a public tool without pre-determined development and impact.
 
@@ -27,8 +26,8 @@ year: 2025
 ## Related to
 
 - [Hao (2026)](hao2026a.qmd)
-- [Schmidt & Coelho (2026)](schmidt2026.qmd)
-- [Schmidt et al. (2026)](schmidt2026a.qmd)
+- [Schmidt et al. (2026)](schmidt2026.qmd)
+- [Schmidt & Coelho (2026)](schmidt2026a.qmd)
 
 ## Cited in
 

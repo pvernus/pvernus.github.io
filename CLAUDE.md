@@ -30,6 +30,7 @@ via GitHub Actions on every push to `main`.
 | `garden.qmd` | Digital garden page — network graph; intro lives in a "?" help modal next to the title |
 | `_garden-workflow.md` | Internal workflow reference — tooling, note conventions, daily workflow (not published) |
 | `_pre-render.py` | Quarto pre-render hook — auto-generates `garden/sources/*.qmd` from Zotero `_bib/library.json` |
+| `.claude/skills/garden/` | `/garden` intake skill — promotes recent Zotero items into the garden (see Garden below) |
 
 ## Directories to Leave Alone
 
@@ -140,6 +141,11 @@ publish "Add new book to list"
   concept, green `#5fb236` = citation to chase. Yellow, purple and blue pool for style
   metrics; blue density is the anchoring measure, so it is computed over the coloured
   stores only
+- **Intake is `/garden`.** It lists Zotero items added since `last-intake`, Paul picks,
+  Claude proposes vocabulary tags and links, writes the tags to Zotero, registers the picks in
+  `_garden.json` and regenerates. **Zotero is read-only by default:** each run starts with Paul
+  granting write access in Zotero and ends with Claude revoking it
+  (`zotero-mcp authorize-local --revoke` + Paul clears Write Authorizations in Zotero)
 - See `_garden-workflow.md` for full setup instructions and note conventions
 
 ### Images

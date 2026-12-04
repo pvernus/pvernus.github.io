@@ -1,0 +1,34 @@
+---
+type: source
+title: "The (hidden) Samaritan contest"
+zotero-key: arezki2027
+tags: [bilateral-aid, contests, foreign-aid, geopolitics, mineral-discoveries, self-interested-donors]
+related: [adam2026, deserranno2026]
+garden-tags: [foreign-aid, geopolitics]
+authors: "Arezki R. et al."
+published: "2027-02-01"
+date-added: "2026-12-01"
+url: "https://www.sciencedirect.com/science/article/pii/S0304387826002154"
+publisher: "Journal of Development Economics"
+year: 2027
+doi: "10.1016/j.jdeveco.2026.103932"
+---
+
+**Author:** Arezki et al.  
+**Publisher:** Journal of Development Economics  
+**Date:** 2027
+
+**Abstract:** This paper explores whether foreign aid is driven by a (hidden) contest amongst donors to access natural resources, exploiting the timing and size of major mineral discoveries using a gravity model for a large panel of countries. Results show that recipient countries that experience major discoveries receive more, not less, bilateral aid, all else equal. Our main result is driven indirectly by China’s entry into the World Trade Organization in 2001, which intensified global competition for access to natural resources. We conclude that the energy transition and its requirement in minerals will further exacerbate the (hidden) contest amongst aid donors.
+
+## Tags
+
+[foreign-aid](../../garden.html#tag=foreign-aid){.tag} [geopolitics](../../garden.html#tag=geopolitics){.tag}
+
+## Related to
+
+- [Adam et al. (2026)](adam2026.qmd)
+- [Deserranno et al. (2026)](deserranno2026.qmd)
+
+## Cited in
+
+<!-- none yet -->

@@ -167,7 +167,21 @@ graphData = fetch("garden/links.json")
     nodeG.attr("transform", d => `translate(${d.x},${d.y})`);
   });
 
-  invalidation.then(() => tip.remove());
+  // Tag filter: garden.html#tag=<tag> (set by tag links on source notes, cleared by
+  // "show all" under the list) fades every node without that tag, and every link
+  // that does not join two tagged nodes. The list below reads the same hash.
+  const LINK_OPACITY = 0.7, FADED = 0.12;
+  const highlight = () => {
+    const m = window.location.hash.match(/^#tag=([\w-]+)$/);
+    const has = d => !m || (d.tags || []).includes(m[1]);
+    nodeG.transition().duration(300).attr("opacity", d => has(d) ? 1 : FADED);
+    link.transition().duration(300)
+      .attr("opacity", d => has(d.source) && has(d.target) ? LINK_OPACITY : FADED * 0.5);
+  };
+  window.addEventListener("hashchange", highlight);
+  highlight();
+
+  invalidation.then(() => { tip.remove(); window.removeEventListener("hashchange", highlight); });
   return svg.node();
 }
 ```
@@ -211,7 +225,8 @@ window.addEventListener("load", function () {
     all.addEventListener("click", function (e) {
       e.preventDefault();
       history.replaceState(null, "", window.location.pathname);
-      apply();
+      // replaceState fires no hashchange; send one so the list and graph both reset.
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
     });
     banner.append(all);
     banner.hidden = false;

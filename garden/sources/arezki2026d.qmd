@@ -1,0 +1,33 @@
+---
+type: source
+title: "How to widen access to the critical minerals that the world needs"
+zotero-key: arezki2026d
+tags: [economics, energy-transition, geopolitics, intellectual-property, market-failures, policy, technology]
+related: [adam2026]
+garden-tags: [energy-transition, geopolitics, technology]
+authors: "Arezki R. & Rota-Graziosi G."
+published: "2026-07"
+date-added: "2026-11-23"
+url: "https://www.nature.com/articles/d41586-026-02100-8"
+publisher: "Nature Publishing Group"
+year: 2026
+doi: "10.1038/d41586-026-02100-8"
+---
+
+**Author:** Arezki & Rota-Graziosi  
+**Publisher:** Nature Publishing Group  
+**Date:** 2026
+
+**Abstract:** A patent pool and licensing architecture would enable more widespread use of key minerals than would decades of mining and refining investment alone.
+
+## Tags
+
+[energy-transition](../../garden.html#tag=energy-transition){.tag} [geopolitics](../../garden.html#tag=geopolitics){.tag} [technology](../../garden.html#tag=technology){.tag}
+
+## Related to
+
+- [Adam et al. (2026)](adam2026.qmd)
+
+## Cited in
+
+<!-- none yet -->

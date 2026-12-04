@@ -1,6 +1,6 @@
 ---
 type: source
-title: "Against Decolonisation: Taking African Agency Seriously."
+title: "Against Decolonisation: Taking African Agency Seriously"
 zotero-key: taiwo2022e
 tags: [decolonisation]
 related: []

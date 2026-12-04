@@ -193,11 +193,40 @@ def normalize_tag(raw):
     return t
 
 
+_ZOTERO_SNAPSHOT = None
+
+
+def open_zotero_db():
+    """Open the Zotero database read-only, including writes still in its WAL.
+
+    Zotero keeps recent writes (e.g. tags just added by /garden) in
+    zotero.sqlite-wal until it checkpoints. An immutable read ignores that file,
+    and a plain read-only open fails while Zotero holds its lock. So when a
+    non-empty WAL exists, the database and its WAL are copied to a temporary
+    folder once per run and the copy is opened: SQLite then replays the WAL.
+    Zotero's files are never written.
+    """
+    global _ZOTERO_SNAPSHOT
+    wal = ZOTERO_SQLITE.with_name(ZOTERO_SQLITE.name + "-wal")
+    if not (wal.exists() and wal.stat().st_size > 0):
+        return sqlite3.connect(
+            "file:" + ZOTERO_SQLITE.as_posix() + "?mode=ro&immutable=1", uri=True
+        )
+    if _ZOTERO_SNAPSHOT is None:
+        import atexit, shutil, tempfile
+        tmp = Path(tempfile.mkdtemp(prefix="garden-zotero-"))
+        atexit.register(shutil.rmtree, tmp, ignore_errors=True)
+        shutil.copy2(ZOTERO_SQLITE, tmp / "zotero.sqlite")
+        shutil.copy2(wal, tmp / "zotero.sqlite-wal")
+        _ZOTERO_SNAPSHOT = tmp / "zotero.sqlite"
+    return sqlite3.connect(_ZOTERO_SNAPSHOT.as_posix())
+
+
 def load_zotero_tags():
     """Return {citekey: {tag, ...}} read from the Zotero SQLite database.
 
     citationKey is a native Zotero field, so this needs no Better BibTeX export.
-    Opened read-only and immutable, which is safe while Zotero holds the file.
+    Read through open_zotero_db(), which never writes to Zotero's files.
     Returns {} when the database is missing or unreadable.
     """
     if not ZOTERO_SQLITE.exists():
@@ -218,9 +247,7 @@ def load_zotero_tags():
     """
     tags = defaultdict(set)
     try:
-        con = sqlite3.connect(
-            "file:" + ZOTERO_SQLITE.as_posix() + "?mode=ro&immutable=1", uri=True
-        )
+        con = open_zotero_db()
         try:
             for citekey, raw in con.execute(query):
                 tag = normalize_tag(raw)
@@ -262,9 +289,7 @@ def load_zotero_meta():
     """
     added, related = {}, defaultdict(set)
     try:
-        con = sqlite3.connect(
-            "file:" + ZOTERO_SQLITE.as_posix() + "?mode=ro&immutable=1", uri=True
-        )
+        con = open_zotero_db()
         try:
             id_to_ck, zkey_to_ck = {}, {}
             for item_id, zkey, date_added, citekey in con.execute(q_items):
@@ -703,10 +728,8 @@ def build_source_note(key, item, related_keys, by_key, citing_notes, zotero_tags
         meta_fields.append(f"**Date:** {year}")
     if isbn:
         meta_fields.append(f"**ISBN:** {isbn}")
-    if doi:
-        meta_fields.append(f"**DOI:** [{doi}](https://doi.org/{doi})")
-    elif url:
-        meta_fields.append(f"**URL:** <{url}>")
+    # DOI and web link are not repeated here: the title block shows a DOI column, or a
+    # Source column (garden/sources/_partials/title-metadata.html) when there is no DOI.
 
     meta_block     = "  \n".join(meta_fields) + "\n\n" if meta_fields else ""
     abstract_block = f"**Abstract:** {abstract}\n\n" if abstract else ""

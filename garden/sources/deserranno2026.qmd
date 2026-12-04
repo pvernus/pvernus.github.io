@@ -1,0 +1,33 @@
+---
+type: source
+title: "Last-Mile Delivery and the Future of Foreign Aid"
+zotero-key: deserranno2026
+tags: [foreign-aid]
+related: [arezki2027]
+garden-tags: [foreign-aid]
+authors: "Deserranno E. et al."
+published: "2026-11"
+date-added: "2026-11-23"
+url: "https://www.nber.org/papers/w36012"
+publisher: "National Bureau of Economic Research"
+year: 2026
+doi: "10.3386/w36012"
+---
+
+**Author:** Deserranno et al.  
+**Publisher:** National Bureau of Economic Research  
+**Date:** 2026
+
+**Abstract:** Foreign aid seeks to provide basic services, such as health care and education, to poor and vulnerable populations. Its effectiveness depends on last-mile delivery: whether those services reach the people who need them. This article reviews evidence on two key aspects of last-mile delivery. The first concerns the growing role of non-state providers, especially NGOs, and its implications for the state’s capacity to deliver services and coordinate across providers. The second concerns the selection, motivation, and management of frontline workers who provide the services directly to beneficiaries. We argue that decisions about aid allocation and withdrawal should account for the need to preserve last-mile delivery capacity, which takes time and resources to build but can quickly erode.
+
+## Tags
+
+[foreign-aid](../../garden.html#tag=foreign-aid){.tag}
+
+## Related to
+
+- [Arezki et al. (2027)](arezki2027.qmd)
+
+## Cited in
+
+<!-- none yet -->

@@ -13,8 +13,7 @@ year: 2026
 ---
 
 **Author:** Hao  
-**Date:** 2026  
-**URL:** <https://www.greeneuropeanjournal.eu/toppling-the-ai-empire/>
+**Date:** 2026
 
 **Abstract:** Between the ambitions of global superpowers and AI giants, Europe has the opportunity to look for something better.
 

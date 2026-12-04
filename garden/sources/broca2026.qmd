@@ -15,10 +15,9 @@ year: 2026
 
 **Author:** Broca  
 **Publisher:** Le Monde diplomatique  
-**Date:** 2026  
-**URL:** <https://www.monde-diplomatique.fr/2026/04/BROCA/69462>
+**Date:** 2026
 
-**Abstract:** par Sébastien Broca (avril 2026)
+**Abstract:** Comment comprendre la montée en puissance et le rôle de l’industrie technologique américaine ? Dans la presse et les revues, les notions de « technoféodalisme », de « Lumières sombres », de « technofascisme » se disputent le podium de la percée conceptuelle à la mode. Une perspective historique incite à s’appuyer sur une idée plus ancienne, mais aussi plus solide : l’impérialisme.
 
 ## Tags
 
